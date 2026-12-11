@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Office Lectionary — Morning &amp; Evening Prayer (Coverdale Psalter &amp; RSVCE Pop-Up Edition)</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --ink: #1e1d1a;
+      --muted: #5c584f;
+      --rule: #dcd6c8;
+      --accent: #3b2f2f;
+      --accent-soft: #efeae0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.98rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    input[type="date"], select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 7px 11px;
+      border: 1px solid #b8b09e;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .session-toggle {
+      display: inline-flex;
+      border: 1px solid #b8b09e;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .session-toggle button {
+      border: none;
+      border-radius: 0;
+      padding: 7px 14px;
+      cursor: pointer;
+      background: #fff;
+      color: var(--ink);
+    }
+    .session-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: bold;
+    }
+    button.secondary {
+      background: var(--accent-soft);
+      cursor: pointer;
+    }
+    button.secondary:hover {
+      background: #e4ddd0;
+    }
+    .meta-bar {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .office-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 24px 28px;
+    }
+    .office-header {
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .office-header h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+    .office-sub {
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+    .readings-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+    .lesson-popup-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 13px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .lesson-popup-btn:hover {
+      background: #524242;
+    }
+    .readings-inline-link {
+      color: var(--accent);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .readings-inline-link:hover {
+      color: #6b4c4c;
+    }
+    h3.section-title {
+      font-size: 1.05rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 4px;
+      margin: 22px 0 10px;
+      letter-spacing: 0.03em;
+    }
+    p.liturgy {
+      margin: 0 0 10px;
+    }
+    p.rubric {
+      margin: 0 0 10px;
+      font-style: italic;
+      color: var(--muted);
+    }
+    p.verse {
+      margin: 0 0 6px;
+    }
+    .subhead {
+      font-weight: bold;
+      font-style: italic;
+      margin: 12px 0 6px;
+      color: var(--accent);
+    }
+    .versicle {
+      margin: 0 0 6px;
+    }
+    .versicle strong {
+      color: var(--accent);
+    }
+    .note-banner {
+      background: #fff9e6;
+      border: 1px solid #e6d399;
+      padding: 10px 14px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      header { border: none; padding: 0 0 10px; }
+      .controls, .meta-bar, button, .lesson-popup-btn { display: none !important; }
+      .office-card { border: none; padding: 0; }
+    }
+    .liturgical-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-style: normal;
+      font-weight: bold;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--rule);
+    }
+    .colour-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+    .collect-rubric-note {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+      margin: 4px 0 10px;
+      padding-left: 10px;
+      border-left: 2px solid var(--rule);
+    }
+    .lesson-card {
+      background: #faf8f4;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 8px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Office Lectionary</h1>
+      <p class="subtitle">Coverdale Psalter Only &amp; Direct Revised Standard Version Catholic Edition (RSVCE) Deep-Link Pop-Ups</p>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="datePicker">Date</label>
+          <input type="date" id="datePicker" />
+        </div>
+
+        <div class="control-group">
+          <label>Prayer Office</label>
+          <div class="session-toggle" role="group" aria-label="Prayer Office">
+            <button type="button" id="btnMorning" onclick="setSession('morning')">Morning Prayer</button>
+            <button type="button" id="btnEvening" onclick="setSession('evening')">Evening Prayer</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="collectSelect">Collect of the Day</label>
+          <select id="collectSelect" onchange="renderOffice()">
+            <option value="auto">Automatic (by Liturgical Date)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>&nbsp;</label>
+          <button type="button" class="secondary" onclick="resetToNow()">Use Current Local Date &amp; Time</button>
+        </div>
+
+        <div class="control-group">
+          <label>&nbsp;</label>
+          <button type="button" class="secondary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div class="meta-bar" id="localClockInfo"></div>
+    </header>
+
+    <main class="office-card" id="officeOutput"></main>
+  </div>
+
+  <script src="lectionary.js"></script>
+  <script src="psalter.js"></script>
+  <script>
+    function getCoverdalePsalmBlocks(psalmsRef) {
+      if (!psalmsRef) return null;
+      const vMatch = psalmsRef.match(/Psalm\s+119:(\d+)-(\d+)/i);
+      if (vMatch && COVERDALE_PSALTER["119"]) {
+        const v1 = parseInt(vMatch[1], 10), v2 = parseInt(vMatch[2], 10);
+        const verses = [];
+        for (let v = v1; v <= v2; v++) {
+          if (COVERDALE_PSALTER["119"][String(v)]) verses.push(COVERDALE_PSALTER["119"][String(v)]);
+        }
+        if (verses.length === (v2 - v1 + 1)) {
+          return [{ heading: `Psalm 119:${v1}–${v2} (Coverdale Psalter)`, verses }];
+        }
+      }
+      const cleaned = psalmsRef.replace(/^Psalms?\s+/i, "").trim();
+      const parts = cleaned.split(",").map(s => s.trim()).filter(Boolean);
+      const blocks = [];
+      for (const part of parts) {
+        const rMatch = part.match(/^(\d+)-(\d+)$/);
+        if (rMatch) {
+          const p1 = parseInt(rMatch[1], 10), p2 = parseInt(rMatch[2], 10);
+          for (let p = p1; p <= p2; p++) {
+            const arr = COVERDALE_PSALTER[String(p)];
+            if (!Array.isArray(arr)) return null;
+            blocks.push({ heading: `Psalm ${p} (Coverdale Psalter)`, verses: arr });
+          }
+        } else if (/^\d+$/.test(part)) {
+          const arr = COVERDALE_PSALTER[part];
+          if (!Array.isArray(arr)) return null;
+          blocks.push({ heading: `Psalm ${part} (Coverdale Psalter)`, verses: arr });
+        } else {
+          return null;
+        }
+      }
+      return blocks.length ? blocks : null;
+    }
+
+    function buildRsvceOnlineUrl(passageRef) {
+      const normalised = String(passageRef || "")
+        .replace(/^Ecclesiasticus\s*\(Sirach\)/i, "Sirach")
+        .replace(/^Song of the Three Young Men/i, "Prayer of Azariah")
+        .replace(/^Letter of Jeremiah/i, "Baruch 6")
+        .replace(/^Additions to Esther/i, "Additions to Esther")
+        .trim();
+      return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(normalised)}&version=RSVCE`;
+    }
+
+    function openRsvcePopup(passageRef) {
+      const url = buildRsvceOnlineUrl(passageRef);
+      const winName = "RSVCE_Bible_Reader";
+      const features = "width=860,height=740,scrollbars=yes,resizable=yes,menubar=no,toolbar=no,location=yes,status=no";
+      const popup = window.open(url, winName, features);
+      if (popup && typeof popup.focus === "function") {
+        popup.focus();
+      }
+      return false;
+    }
+
+    const BENEDICITE_VERSES = [
+      "1 O all ye Works of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "2 O ye Angels of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "3 O ye Heavens, bless ye the Lord : praise him, and magnify him for ever.",
+      "4 O ye Waters that be above the firmament, bless ye the Lord : praise him, and magnify him for ever.",
+      "5 O all ye Powers of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "6 O ye Sun and Moon, bless ye the Lord : praise him, and magnify him for ever.",
+      "7 O ye Stars of Heaven, bless ye the Lord : praise him, and magnify him for ever.",
+      "8 O ye Showers and Dew, bless ye the Lord : praise him, and magnify him for ever.",
+      "9 O ye Winds of God, bless ye the Lord : praise him, and magnify him for ever.",
+      "10 O ye Fire and Heat, bless ye the Lord : praise him, and magnify him for ever.",
+      "11 O ye Winter and Summer, bless ye the Lord : praise him, and magnify him for ever.",
+      "12 O ye Dews and Frosts, bless ye the Lord : praise him, and magnify him for ever.",
+      "13 O ye Frost and Cold, bless ye the Lord : praise him, and magnify him for ever.",
+      "14 O ye Ice and Snow, bless ye the Lord : praise him, and magnify him for ever.",
+      "15 O ye Nights and Days, bless ye the Lord : praise him, and magnify him for ever.",
+      "16 O ye Light and Darkness, bless ye the Lord : praise him, and magnify him for ever.",
+      "17 O ye Lightnings and Clouds, bless ye the Lord : praise him, and magnify him for ever.",
+      "18 O let the Earth bless the Lord : yea, let it praise him, and magnify him for ever.",
+      "19 O ye Mountains and Hills, bless ye the Lord : praise him, and magnify him for ever.",
+      "20 O all ye Green Things upon the earth, bless ye the Lord : praise him, and magnify him for ever.",
+      "21 O ye Wells, bless ye the Lord : praise him, and magnify him for ever.",
+      "22 O ye Seas and Floods, bless ye the Lord : praise him, and magnify him for ever.",
+      "23 O ye Whales, and all that move in the waters, bless ye the Lord : praise him, and magnify him for ever.",
+      "24 O all ye Fowls of the air, bless ye the Lord : praise him, and magnify him for ever.",
+      "25 O all ye Beasts and Cattle, bless ye the Lord : praise him, and magnify him for ever.",
+      "26 O ye Children of Men, bless ye the Lord : praise him, and magnify him for ever.",
+      "27 O let Israel bless the Lord : praise him, and magnify him for ever.",
+      "28 O ye Priests of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "29 O ye Servants of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "30 O ye Spirits and Souls of the Righteous, bless ye the Lord : praise him, and magnify him for ever.",
+      "31 O ye holy and humble Men of heart, bless ye the Lord : praise him, and magnify him for ever.",
+      "32 O Ananias, Azarias, and Misael, bless ye the Lord : praise him, and magnify him for ever."
+    ];
+
+    const BENEDICITE_SHORT_VERSES = [
+      "O all ye Works of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "O ye Angels of the Lord, bless ye the Lord : praise him, and magnify him for ever.",
+      "O ye Heavens, bless ye the Lord : O ye Waters that be above the firmament, bless ye the Lord : O all ye Powers of the Lord, bless ye the Lord : O ye Sun and Moon, bless ye the Lord : O ye Stars of Heaven, bless ye the Lord : O ye Showers and Dew, bless ye the Lord : O ye Winds of God, bless ye the Lord : O ye Fire and Heat, bless ye the Lord : O ye Winter and Summer, bless ye the Lord : O ye Dews and Frosts, bless ye the Lord : O ye Frost and Cold, bless ye the Lord : O ye Ice and Snow, bless ye the Lord : O ye Nights and Days, bless ye the Lord : O ye Light and Darkness, bless ye the Lord : O ye Lightnings and Clouds, bless ye the Lord : praise him, and magnify him for ever.",
+      "O let the Earth bless the Lord : yea, let it praise him, and magnify him for ever.",
+      "O ye Mountains and Hills, bless ye the Lord : O all ye Green Things upon the earth, bless ye the Lord : O ye Wells, bless ye the Lord : O ye Seas and Floods, bless ye the Lord : O ye Whales, and all that move in the waters, bless ye the Lord : O all ye Fowls of the air, bless ye the Lord : O all ye Beasts and Cattle, bless ye the Lord : praise him, and magnify him for ever.",
+      "O ye Children of Men, bless ye the Lord : O let Israel bless the Lord : O ye Priests of the Lord, bless ye the Lord : O ye Servants of the Lord, bless ye the Lord : O ye Spirits and Souls of the Righteous, bless ye the Lord : O ye holy and humble Men of heart, bless ye the Lord : O Ananias, Azarias, and Misael, bless ye the Lord : praise him, and magnify him for ever."
+    ];
+
+    window.getBenediciteVersion = function () {
+      try {
+        return localStorage.getItem("benediciteVersion") || "default";
+      } catch (e) {
+        return "default";
+      }
+    };
+
+    window.setBenediciteVersion = function (val) {
+      try {
+        localStorage.setItem("benediciteVersion", val);
+      } catch (e) {}
+      if (typeof renderOffice === "function") {
+        renderOffice();
+      } else if (typeof render === "function") {
+        render();
+      } else if (typeof updateOffice === "function") {
+        updateOffice();
+      } else {
+        const triggerEl = document.querySelector("select, input[type='date']");
+        if (triggerEl) triggerEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    };
+
+    window.getWeekdayCanticleChoice = function () {
+      try {
+        return localStorage.getItem("alan_lectionary_weekday_canticle_v1") || "tedeum";
+      } catch (e) {
+        return "tedeum";
+      }
+    };
+
+    window.setWeekdayCanticleChoice = function (val) {
+      try {
+        localStorage.setItem("alan_lectionary_weekday_canticle_v1", val === "weekday" ? "weekday" : "tedeum");
+      } catch (e) {}
+      if (typeof renderOffice === "function") {
+        renderOffice();
+      }
+    };
+
+    const WEEKDAY_MORNING_CANTICLES = {
+      1: {
+        dayName: "Monday",
+        title: "CANTICLE: THE SONG OF ISAIAH (ISAIAH 12:1–6)",
+        lines: [
+          "“I will give thanks to thee, O Lord, for though thou wast angry with me : thy anger turned away, and thou didst comfort me.",
+          "“Behold, God is my salvation; I will trust, and will not be afraid : for the Lord God is my strength and my song, and he has become my salvation.”",
+          "With joy you will draw water from the wells of salvation : And you will say in that day: “Give thanks to the Lord, call upon his name;",
+          "make known his deeds among the nations : proclaim that his name is exalted.",
+          "“Sing praises to the Lord, for he has done gloriously : let this be known in all the earth.",
+          "Shout, and sing for joy, O inhabitant of Zion : for great in your midst is the Holy One of Israel.”"
+        ]
+      },
+      2: {
+        dayName: "Tuesday",
+        title: "CANTICLE: THE SONG OF HEZEKIAH (ISAIAH 38:10–14, 17–20)",
+        lines: [
+          "I said, In the noontide of my days : I must depart;",
+          "I am consigned to the gates of Sheol : for the rest of my years.",
+          "I said, I shall not see the Lord : in the land of the living;",
+          "I shall look upon man no more : among the inhabitants of the world.",
+          "My dwelling is plucked up and removed from me like a shepherd’s tent : like a weaver I have rolled up my life; he cuts me off from the loom;",
+          "from day to night thou dost bring me to an end : I cry for help until morning;",
+          "like a lion he breaks all my bones : from day to night thou dost bring me to an end.",
+          "Like a swallow or a crane I clamour : I moan like a dove.",
+          "My eyes are weary with looking upward : O Lord, I am oppressed; be thou my security!",
+          "Lo, it was for my welfare : that I had great bitterness;",
+          "but thou hast held back my life : from the pit of destruction,",
+          "for thou hast cast all my sins : behind thy back.",
+          "For Sheol cannot thank thee, death cannot praise thee : those who go down to the pit cannot hope for thy faithfulness.",
+          "The living, the living, he thanks thee, as I do this day :",
+          "the father makes known to the children thy faithfulness.",
+          "The Lord will save me, and we will sing to stringed instruments : all the days of our life, at the house of the Lord."
+        ]
+      },
+      3: {
+        dayName: "Wednesday",
+        title: "CANTICLE: THE SONG OF HANNAH (1 SAMUEL 2:1–10)",
+        lines: [
+          "“My heart exults in the Lord : my strength is exalted in the Lord.",
+          "My mouth derides my enemies : because I rejoice in thy salvation.",
+          "“There is none holy like the Lord, there is none besides thee : there is no rock like our God.",
+          "Talk no more so very proudly, let not arrogance come from your mouth : for the Lord is a God of knowledge, and by him actions are weighed.",
+          "The bows of the mighty are broken : but the feeble gird on strength.",
+          "Those who were full have hired themselves out for bread : but those who were hungry have ceased to hunger.",
+          "The barren has borne seven : but she who has many children is forlorn.",
+          "The Lord kills and brings to life : he brings down to Sheol and raises up.",
+          "The Lord makes poor and makes rich : he brings low, he also exalts.",
+          "He raises up the poor from the dust; he lifts the needy from the ash heap : to make them sit with princes and inherit a seat of honour.",
+          "For the pillars of the earth are the Lord’s : and on them he has set the world.",
+          "“He will guard the feet of his faithful ones; but the wicked shall be cut off in darkness : for not by might shall a man prevail.",
+          "The adversaries of the Lord shall be broken to pieces : against them he will thunder in heaven.",
+          "The Lord will judge the ends of the earth : he will give strength to his king, and exalt the power of his anointed.”"
+        ]
+      },
+      4: {
+        dayName: "Thursday",
+        title: "CANTICLE: THE FIRST SONG OF MOSES (EXODUS 15:1–4a, 8–13, 17–18)",
+        lines: [
+          "“I will sing to the Lord, for he has triumphed gloriously : the horse and his rider he has thrown into the sea.",
+          "The Lord is my strength and my song : and he has become my salvation;",
+          "this is my God, and I will praise him : my father’s God, and I will exalt him.",
+          "The Lord is a man of war : the Lord is his name,",
+          "Pharaoh’s chariots and his host he cast into the sea : at the blast of thy nostrils the waters piled up,",
+          "the floods stood up in a heap : the deeps congealed in the heart of the sea.",
+          "The enemy said, ‘I will pursue, I will overtake : I will divide the spoil, my desire shall have its fill of them.",
+          "I will draw my sword : my hand shall destroy them.’",
+          "Thou didst blow with thy wind, the sea covered them : they sank as lead in the mighty waters.",
+          "“Who is like thee, O Lord, among the gods? : Who is like thee, majestic in holiness, terrible in glorious deeds, doing wonders?",
+          "Thou didst stretch out thy right hand : the earth swallowed them.",
+          "“Thou hast led in thy steadfast love the people whom thou hast redeemed : thou hast guided them by thy strength to thy holy abode.",
+          "Thou wilt bring them in, and plant them on thy own mountain : the place, O Lord, which thou hast made for thy abode, the sanctuary, O Lord, which thy hands have established.",
+          "The Lord will reign : for ever and ever.”"
+        ]
+      },
+      5: {
+        dayName: "Friday",
+        title: "CANTICLE: THE PRAYER OF HABAKKUK (HABAKKUK 3:2–4, 13a, 15–19)",
+        lines: [
+          "O Lord, I have heard the report of thee, and thy work, O Lord, do I fear.",
+          "In the midst of the years renew it; in the midst of the years make it known; in wrath remember mercy.",
+          "God came from Teman, and the Holy One from Mount Paran.",
+          "His glory covered the heavens, and the earth was full of his praise.",
+          "His brightness was like the light, rays flashed from his hand; and there he veiled his power.",
+          "Thou wentest forth for the salvation of thy people, for the salvation of thy anointed.",
+          "Thou didst trample the sea with thy horses, the surging of mighty waters.",
+          "I hear, and my body trembles, my lips quiver at the sound; rottenness enters into my bones, my steps totter beneath me.",
+          "I will quietly wait for the day of trouble to come upon people who invade us.",
+          "Trust and Joy in the Midst of Trouble",
+          "Though the fig tree do not blossom, nor fruit be on the vines, the produce of the olive fail and the fields yield no food, the flock be cut off from the fold and there be no herd in the stalls,",
+          "yet I will rejoice in the Lord, I will joy in the God of my salvation.",
+          "God, the Lord, is my strength; he makes my feet like hinds’ feet, he makes me tread upon my high places."
+        ]
+      },
+      6: {
+        dayName: "Saturday",
+        title: "CANTICLE: THE SECOND SONG OF MOSES (DEUTERONOMY 32:1–12)",
+        lines: [
+          "Give ear, O heavens, and I will speak; and let the earth hear the words of my mouth.",
+          "May my teaching drop as the rain, my speech distil as the dew, as the gentle rain upon the tender grass, and as the showers upon the herb.",
+          "For I will proclaim the name of the Lord. Ascribe greatness to our God!",
+          "The Rock, his work is perfect; for all his ways are justice.",
+          "A God of faithfulness and without iniquity, just and right is he.",
+          "They have dealt corruptly with him, they are no longer his children because of their blemish; they are a perverse and crooked generation.",
+          "Do you thus requite the Lord, you foolish and senseless people? Is not he your father, who created you, who made you and established you?",
+          "Remember the days of old, consider the years of many generations; ask your father, and he will show you; your elders, and they will tell you.",
+          "When the Most High gave to the nations their inheritance, when he separated the sons of men, he fixed the bounds of the peoples according to the number of the sons of God",
+          "For the Lord’s portion is his people, Jacob his allotted heritage.",
+          "He found him in a desert land, and in the howling waste of the wilderness; he encircled him, he cared for him, he kept him as the apple of his eye.",
+          "Like an eagle that stirs up its nest, that flutters over its young, spreading out its wings, catching them, bearing them on its pinions, the Lord alone did lead him, and there was no foreign god with him."
+        ]
+      }
+    };
+
+    const TE_DEUM_VERSES = [
+      "1 We praise thee, O God : we acknowledge thee to be the Lord.",
+      "2 All the earth doth worship thee : the Father everlasting.",
+      "3 To thee all Angels cry aloud : the Heavens, and all the Powers therein.",
+      "4 To thee Cherubin and Seraphin : continually do cry,",
+      "5 Holy, Holy, Holy : Lord God of Sabaoth;",
+      "6 Heaven and earth are full of the Majesty : of thy glory.",
+      "7 The glorious company of the Apostles : praise thee.",
+      "8 The goodly fellowship of the Prophets : praise thee.",
+      "9 The noble army of Martyrs : praise thee.",
+      "10 The holy Church throughout all the world : doth acknowledge thee;",
+      "11 The Father : of an infinite Majesty;",
+      "12 Thine honourable, true : and only Son;",
+      "13 Also the Holy Ghost : the Comforter.",
+      "14 Thou art the King of Glory : O Christ.",
+      "15 Thou art the everlasting Son : of the Father.",
+      "16 When thou tookest upon thee to deliver man : thou didst not abhor the Virgin's womb.",
+      "17 When thou hadst overcome the sharpness of death : thou didst open the Kingdom of Heaven to all believers.",
+      "18 Thou sittest at the right hand of God : in the glory of the Father.",
+      "19 We believe that thou shalt come : to be our Judge.",
+      "20 We therefore pray thee, help thy servants : whom thou hast redeemed with thy precious blood.",
+      "21 Make them to be numbered with thy Saints : in glory everlasting.",
+      "22 O Lord, save thy people : and bless thine heritage.",
+      "23 Govern them : and lift them up for ever.",
+      "24 Day by day : we magnify thee;",
+      "25 And we worship thy Name : ever world without end.",
+      "26 Vouchsafe, O Lord : to keep us this day without sin.",
+      "27 O Lord, have mercy upon us : have mercy upon us.",
+      "28 O Lord, let thy mercy lighten upon us : as our trust is in thee.",
+      "29 O Lord, in thee have I trusted : let me never be confounded."
+    ];
+
+    function isLentOrAdventDate(yearNum, monthNum, dayNum) {
+      const targetUtc = new Date(Date.UTC(yearNum, monthNum - 1, dayNum));
+      const easterDate = computeEasterSunday(yearNum);
+      const ashWednesdayDate = addDaysUTC(easterDate, -46);
+      const advent1Date = getAdventSunday(yearNum);
+      const christmasDate = new Date(Date.UTC(yearNum, 11, 25));
+      const isLent = targetUtc >= ashWednesdayDate && targetUtc < easterDate;
+      const isAdvent = targetUtc >= advent1Date && targetUtc < christmasDate;
+      return { isLent, isAdvent, isPenitentialSeason: isLent || isAdvent };
+    }
+
+    function isWeekdayCanticleEligible(yearNum, monthNum, dayNum) {
+      const targetUtc = new Date(Date.UTC(yearNum, monthNum - 1, dayNum));
+      const dow = targetUtc.getUTCDay();
+      if (dow < 1 || dow > 6) return null;
+
+      const easterDate = computeEasterSunday(yearNum);
+      const daysFromEaster = diffDaysUTC(targetUtc, easterDate);
+      const ashWednesdayDate = addDaysUTC(easterDate, -46);
+      const whitsundayDate = addDaysUTC(easterDate, 49);
+      const advent1Date = getAdventSunday(yearNum);
+      const christmasDate = new Date(Date.UTC(yearNum, 11, 25));
+      const epiphanyEveDate = new Date(Date.UTC(yearNum, 0, 5));
+
+      const inAdvent = targetUtc >= advent1Date && targetUtc < christmasDate;
+      const inChristmas = targetUtc >= christmasDate || targetUtc <= epiphanyEveDate;
+      const inLent = targetUtc >= ashWednesdayDate && targetUtc < easterDate;
+      const inEastertide = daysFromEaster >= 0 && targetUtc <= whitsundayDate;
+
+      if (inAdvent || inChristmas || inLent || inEastertide) return null;
+      return WEEKDAY_MORNING_CANTICLES[dow] || null;
+    }
+
+    const TEMPORAL_COLLECTS = [
+      {"id": "advent-1", "title": "Advent Sunday", "colour": "Violet", "text": "Almighty God, who didst wonderfully create man in thine own image, we pray for strength to cast away the works of darkness and put upon us the armour of light; that we, being ever mindful of our spiritual heritage, may hasten the coming of thy kingdom upon earth; through Christ our Lord. Amen."},
+      {"id": "advent-2", "title": "Second Sunday in Advent", "colour": "Violet", "text": "O God, creator and preserver of mankind, we thank thee for thy never failing love, and do most earnestly desire and resolve to show forth thy praise not only with our lips, but in our lives, by giving up ourselves to thy service, and by walking before thee in holiness and righteousness all our days; through Christ our Lord. Amen."},
+      {"id": "advent-3", "title": "Third Sunday in Advent", "colour": "Rose", "text": "O Christ our Lord, we pray for strength to increase and multiply within our hearts thy heavenly grace; that we, loving thee above all things, may faithfully serve thee in all good works; thou who livest and reignest in the unity of the Father and of the Holy Spirit, one God, throughout all ages of ages. Amen."},
+      {"id": "advent-ember", "title": "Advent Ember Days", "colour": "Violet", "text": "Almighty Lord and everlasting Father, who wouldest have the kingdoms of the world become the kingdom of thy Son Jesus Christ: Bestow thy blessing, we beseech thee, upon all who labour for peace and righteousness among the nations, that the day may be hastened when war shall be no more, and thou shalt take the nations for thine inheritance; through the same Jesus Christ our Lord. Amen."},
+      {"id": "advent-4", "title": "Fourth Sunday in Advent", "colour": "Violet", "text": "Almighty, everliving God, we pray thee to inspire continually thy universal church with the spirits of truth, unity, and concord, that all they who do confess thy holy name may agree in the truth of thy holy word, and live in unity and godly love. Amen."},
+      {"id": "christmas", "title": "Nativity / Christmas Day", "colour": "White", "text": "Most dear and holy Lord, we praise thee, we bless thee, with all our hearts do we thank and glorify thee for this thy wondrous Feast of Christmas, praying thee that as thou wast born on earth as at this time for us, so mayest thou be born and reign for evermore within the hearts of men, who with the Father and the Holy Spirit art one God throughout all ages of ages. Amen."},
+      {"id": "new-year", "title": "New Year's Day", "colour": "White", "text": "Lord Christ, the new born child, who yet art the Ancient of days, we dedicate this new-born year to thee, praying that in it thy holy church may love thee more and serve the better, growing ever in thy heavenly wisdom as the years roll by, who throughout eternity dost live and reign, one God with the Father and the Holy Spirit. Amen."},
+      {"id": "epiphany", "title": "Epiphany & First Sunday After", "colour": "White", "rubric": "The same collect, epistle, and gospel shall serve for every day until after the next Sunday.", "text": "O God, who by the leading of a star didst manifest our Lord to the Wise Men of old, we ask such zeal and wisdom as may help us to guide longing souls to thee, who art the Father of all. Amen."},
+      {"id": "epiphany-2", "title": "Second Sunday After Epiphany (Fellowship)", "colour": "Green", "text": "O Lord Christ, we thank thee that it hath pleased thee to draw us into wondrous fellowship with thee through thy mystical body the church, and we pray that all who profess and call themselves Christians may grow into the fullness of thy love, and hold the faith in unity of spirit, in the bond of peace, and in righteousness of life, O thou great King of Love, to whom be praise and adoration from men and from the Angel host. Amen."},
+      {"id": "epiphany-3", "title": "Third Sunday After Epiphany (Sincerity & Control of Speech)", "colour": "Green", "text": "O Lord, who didst unsparingly rebuke injustice and hypocrisy, we pray that we may be just and true of heart in all our dealings with ourselves and with our bretheren, that we may live openly and without guile before thee, O thou great king of righteousness, to whom be praise for ever and ever. Amen."},
+      {"id": "epiphany-4", "title": "Fourth Sunday After Epiphany (Endurance)", "colour": "Green", "text": "Almighty Father, we pray that we may bear within ourselves a calm and steadfast mind, that we may meet the blows of life with courage and with cheerfulness, and ever lift glad hearts to thee, who art the fullness of our joy; through Christ our Lord. Amen."},
+      {"id": "epiphany-5", "title": "Fifth Sunday After Epiphany (Steadfastness & Diligence)", "colour": "Green", "text": "Lord God, whose never-ceasing watchfulness sweeteneth all the worlds, we ask for steadfastness, that we may eschew sloth, the sin which doth so easily beset us, and may constantly show diligence in thy most holy service; through Christ our Lord. Amen."},
+      {"id": "epiphany-6", "title": "Sixth Sunday After Epiphany (Discrimination)", "colour": "Green", "text": "O God, forasmuch as in the changes and chances of this mortal life it must needs be that we meet with many and great temptations, grant that we may be wary to discern and strong to resist them; through Christ our Lord. Amen."},
+      {"id": "septuagesima", "title": "Septuagesima / Third Sunday Before Lent (Wisdom)", "colour": "Red", "text": "O God the Holy Ghost, pour out upon us, we pray thee, thy wondrous gifts of wisdom and understanding, that we through them may learn to love thee more and serve thee better; who livest and reignest with the Father and the Son, one God for evermore. Amen."},
+      {"id": "sexagesima", "title": "Sexagesima / Second Sunday Before Lent (Holy Spirit as Sanctifier)", "colour": "Red", "text": "O God the Holy Ghost, we pray thee to direct, sanctify, and govern both our hearts and minds in the ways of thy laws and in the works of thy commandments: that through thy most mighty protection, both here and ever, we may be pure in body and in soul; through Christ our Lord, who with thee and the Father liveth and reigneth for ever. Amen."},
+      {"id": "quinquagesima", "title": "Quinquagesima / Next Sunday Before Lent (Holy Spirit as Fire of Love)", "colour": "Red", "text": "O Holy Spirit, who hast taught us that all our doings without love are nothing worth, pour into our hearts that most excellent gift of love, the very bond of peace and of all virtues, without which whosoever liveth is counted dead before thee; who livest and reignest with the Father and the Son, one God for evermore. Amen."},
+      {"id": "ash-wednesday", "title": "Ash Wednesday / First Day of Lent", "colour": "Violet", "rubric": "This collect is to be said every day in Lent, after the appointed collect for the day.", "text": "Prevent us, O Lord, in all our doings with thy most gracious favor, and further us with thy continual help, that in all our works, begun, continued, and ended in thee, we may glorify thy holy name; through Christ our Lord. Amen."},
+      {"id": "lent-1", "title": "First Sunday in Lent (Self-Examination)", "colour": "Violet", "text": "O Lord, who for our solace hast appointed diverse seasons unto thy church, grant us so justly to examine ourselves that, discerning clearly our faults, we may truly amend them, and thus prepare ourselves fitly to celebrate thy holy Feast of Easter, O Risen Lord, unto whom be praise and adoration for evermore. Amen."},
+      {"id": "lent-ember", "title": "Lenten Ember Days", "colour": "Violet", "text": "O God, who hast made of one blood all nations of men for to dwell on the face of the earth, and didst send thy blessed Son Jesus Christ to preach peace to them that are afar off and to them that are nigh: Grant that all peoples of the world may feel after thee and find thee; and hasten, O Lord, the fulfilment of thy promise to pour out thy Spirit upon all flesh; through the same thy Son Jesus Christ our Lord. Amen."},
+      {"id": "lent-2", "title": "Second Sunday in Lent (Control of Speech)", "colour": "Violet", "text": "O God, who unto man alone hast given the power of speech wherewith to praise Thee, grant that our hearts may be so filled with love and wisdom that we may speak evil of no man, but evermore glorify Thy holy Name; through Christ our Lord. Amen."},
+      {"id": "lent-3", "title": "Third Sunday in Lent (Understanding)", "colour": "Violet", "text": "O God, who knowest all things, and art therefore all-forgiving, grant us grace so to look upon the hearts of our brethren that we may never fail in understanding and compassion; through Christ the Lord of love, who liveth and reignest with Thee and the Holy Ghost, ever one God, throughout all ages of ages. Amen."},
+      {"id": "lent-4", "title": "Fourth Sunday in Lent (Spiritual Refreshment)", "colour": "Rose", "text": "Almighty God, who art unto Thy people a Fountain of Wisdom, a Tower of Strength, and an ever-shining Sun of Beauty and Harmony, grant that we may so prepare ourselves to celebrate the sacred mysteries of the Passion and the Resurrection that we may ever be refreshed by the continual outpouring of Thy power from on high; through Christ our Lord. Amen."},
+      {"id": "lent-5", "title": "Fifth Sunday in Lent / Passion Sunday (Humility)", "colour": "Violet", "text": "O Lord, who didst lay aside Thy glory, and take upon Thee the earthly robe of mortal flesh, we pray for wisdom to avoid the specious snare of pride, and ever to walk humbly and heedfully in Thy sight; who livest and reignest with the Father and the Holy Ghost throughout all ages of ages. Amen."},
+      {"id": "palm-sunday", "title": "Sunday Next Before Easter / Palm Sunday", "colour": "Violet", "text": "O Lord Christ, before whom in Thy one earthly triumph the children of the Hebrews did cast their votive palms, grant unto Thy faithful servants that in Thine own good time we too may bear the palm of victory, and may be found worthy to stand in Thy holy Presence; Thou who dwellest ever in the unity of the Father and the Holy Spirit throughout all ages of ages. Amen."},
+      {"id": "maundy-thursday", "title": "Holy Week: Maundy Thursday", "colour": "White", "text": "O God, who in this wonderful sacrament hast left us a perpetual memory of thy love, may we, by the inspiration of thy Holy Spirit, so reverence the sacred mysteries of thy body and blood, that we may the more worthily receive this thy most glorious gift and blessing; through Christ our Lord. Amen."},
+      {"id": "good-friday", "title": "Holy Week: Good Friday", "colour": "Violet", "text": "Lord Christ, whose life Thy Church doth lay before us as a perfect ensample for our imitation, grant us that we may have strength so to follow Thee through suffering and mystical death, that we may rise with Thee into the ineffable splendor of Easter, who livest and reignest throughout the ages of ages. Amen."},
+      {"id": "holy-saturday", "title": "Holy Week: Holy Saturday", "colour": "Violet", "text": "Lord Christ, whose life thy church doth lay before us as a perfect ensample for our imitation, grant that we may follow thee through mystic burial into newness of life, who livest and reignest in eternal glory. Amen."},
+      {"id": "easter", "title": "Easter Sunday", "colour": "White", "text": "O God of Love, we praise Thee, we bless Thee, with all our hearts do we thank Thee and magnify Thy name for this most holy and wondrous Festival of Easter, for in the glorious victory which in it is commemorated and symbolized, Thou hast given us the sure and certain witness that good shall finally triumph over ill, and that death is but a gateway to the ineffable splendor of eternal life in Thee, O never-setting Sun of Righteousness, who livest and reignest God for ever and ever. Amen."},
+      {"id": "easter-1", "title": "First Sunday After Easter / Low Sunday", "colour": "White", "text": "O Lord Christ, by whose eternal sacrifice we exist, and in whose victory we triumph, grant that, in joy or in sorrow, we may never lose our grateful memory of thine encouraging love, who livest and reignest God throughout all ages. Amen."},
+      {"id": "easter-2", "title": "Second Sunday After Easter", "colour": "White", "text": "O Lord Christ, the Sun of Righteousness, who as at holy Eastertide didst rise from the darkness of death to shine with exceeding glory upon Thy people, grant unto Thy Church so to prepare and make ready Thy way that the earth may be filled with Thy glory even as the waters cover the sea; Thou who livest and reignest ever in the unity of the Father and of the Holy Spirit, God throughout all ages of ages. Amen."},
+      {"id": "easter-3", "title": "Third Sunday After Easter", "colour": "White", "text": "O Lord Christ, as Thou didst at this season rise from death into the wondrous power of an endless life, so may we by Thy most gracious help rise from the darkness of sin into the ineffable splendor of conscious life in Thee, O Light of Light, who livest and reignest for evermore. Amen."},
+      {"id": "easter-4", "title": "Fourth Sunday After Easter", "colour": "White", "text": "O Christ our Lord and Master, grant that as Thou hast risen from the dead, Thy people may rise from ignorance to the firm ground of true knowledge, and thence press onwards towards the mount of heavenly wisdom, where fair peace forever dwells; Thou who livest and reignest throughout the ages of ages. Amen."},
+      {"id": "easter-5", "title": "Fifth Sunday After Easter", "colour": "White", "text": "Lord Christ, whose wondrous triumph thy faithful people year by year do celebrate, we pray thee that as the years roll on we also may triumph over sin and, following thy glorious ensample, may rise unto the fullness of our spiritual heritage, O thou who livest and reignest with the Father and the Holy Spirit, God throughout all ages of ages. Amen."},
+      {"id": "rogation-sunday", "title": "Rogation Sunday", "colour": "White", "text": "O Lord, from whom all good things do come: Grant to us thy humble servants, that by thy holy inspiration we may think those things that be good, and by thy merciful guiding may perform the same; through our Lord Jesus Christ. Amen."},
+      {"id": "rogation-days", "title": "Rogation Days", "colour": "Violet", "text": "Assist us mercifully, O Lord, in these our supplications and prayers, and dispose the way of thy servants towards the attainment of everlasting salvation; that, among all the changes and chances of this mortal life, they may ever be defended by thy most gracious and ready help; through Jesus Christ our Lord. Amen."},
+      {"id": "ascension", "title": "Ascension Day", "colour": "White", "text": "O God, King of Glory, we pray thee that, as thine alone born son our dear Lord Christ hath ascended into the heavens, we may also in heart and mind thither ascend, and with him continually dwell, who liveth and reigneth with thee and the Holy Ghost, one God, throughout all ages of ages. Amen."},
+      {"id": "ascension-sunday", "title": "Sunday After Ascension Day", "colour": "White", "text": "O God the King of glory, who hast exalted thine only Son Jesus Christ with great triumph unto thy kingdom in heaven: we beseech thee, leave us not comfortless, but send to us thine Holy Spirit to comfort us and exalt us unto the same place whither our Saviour Christ is gone before; who liveth and reigneth with thee, in the unity of the Holy Spirit, one God, now and for ever. Amen."},
+      {"id": "whitsunday", "title": "Whitsunday", "colour": "Red", "text": "God, who as at this time didst teach the hearts of thy faithful people, by the sending to them the light of thy Holy Spirit; grant us by the same spirit to have a right judgement in all things, and evermore to rejoice in his holy comfort; through the love of Christ our Master, who liveth and reignest with thee, in the unity of the same spirit, one God, throughout all ages of ages. Amen."},
+      {"id": "whit-ember", "title": "Ember Days in Whit Week", "colour": "Violet", "text": "Almighty God, the giver of all good gifts, who of thy divine providence hast appointed divers Orders in thy Church: Give thy grace, we humbly beseech thee, to all those who are to be called to any office and administration in the same; and so replenish them with the truth of thy doctrine, and endue them with innocency of life, that they may faithfully serve before thee, to the glory of thy great Name, and to the benefit of thy holy Church; through Jesus Christ our Lord. Amen."},
+      {"id": "trinity", "title": "Trinity Sunday", "colour": "White", "text": "Almighty and everlasting God, who hast given unto us thy servants by the confession of a true faith to acknowledge the glory of the eternal trinity, and in the power of the divine majesty to worship the unity; we pray thee that thou wouldst keep us steadfast in this knowledge, and evermore defend us from all error, who livest and reignest, one God, throughout all ages of ages. Amen."},
+      {"id": "trinity-1", "title": "Corpus Christi and First Sunday After Trinity", "colour": "White", "text": "O Christ our holy Lord, who in this wonderful sacrament of the altar hast given unto us the grace of thy perpetual presence and an abiding memorial of thy surpassing love; grant us so to receive this thy most precious gift, that our hearts may be pure in thy sight and our lives ever dedicated to thy service, who livest and reignest with the Father and the Holy Spirit, one God, throughout all ages of ages. Amen."},
+      {"id": "trinity-2", "title": "Second Sunday After Trinity (God as Light)", "colour": "Green", "text": "O Father of light, in whom is no darkness at all; may our hearts be so irradiated by the glory of thy divine love that we may ever shine as beacons amid the stormy sea of life; that through us weary and tempest-driven souls may be guided to the heaven where they would be, and may rest in the eternal sunlight of thy holy presence; through Christ our Lord. Amen."},
+      {"id": "trinity-3", "title": "Third Sunday After Trinity (God as Ruler of All Angels)", "colour": "Green", "text": "O God, the king of all angels, ruler of all the hosts of heaven, we praise and thank thee for the help which these thy radiant servants so joyously do render unto us, and pray that we may pattern after them in purity and zeal; through Christ our Lord. Amen."},
+      {"id": "trinity-4", "title": "Fourth Sunday After Trinity (God as Love)", "colour": "Green", "text": "O Christ, the lord of love, we lay our hearts open upon thy shrine, praying that thou wilt accept, purify, and enkindle them, so that they may forever glow with the undying fire of thine infinite compassion, who livest and reignest with the Father and the Holy Spirit, one God throughout all ages of ages. Amen."},
+      {"id": "trinity-5", "title": "Fifth Sunday After Trinity (God as Peace)", "colour": "Green", "text": "Grant, O Lord, that the course of this world may soon be so peaceably ordered by thy governance that thy church may joyfully serve thee in all Godly quietness; through Christ our Lord, who liveth and reignest with thee and the Holy Ghost, ever one God throughout all ages of ages. Amen."},
+      {"id": "trinity-6", "title": "Sixth Sunday After Trinity (Steadfast Service)", "colour": "Green", "text": "O God, who hast prepared for thy faithful servants such good things as pass man's understanding; may our hearts be so filled with love towards thee, that we, loving thee above all things, may show forth that love in continual service of our brethren; through Christ our Lord. Amen."},
+      {"id": "trinity-7", "title": "Seventh Sunday After Trinity (Purity - Devotion to the Holy Spirit)", "colour": "Red", "text": "O spirit of all perfect purity, before whose light an angel veils his face, we thy humble servants do now most earnestly desire to keep our hearts unspotted from the world; to reach this purity we ask for strength from thee, who, with the Father and the Son livest and reignest one God throughout all ages of ages. Amen."},
+      {"id": "trinity-8", "title": "Eighth Sunday After Trinity (Wisdom)", "colour": "Green", "text": "O God, who art the wisdom of the wise and the strength of the strong, whose beauty shines through the whole universe; may we so open our hearts to the spirit of wisdom and understanding that we may ever be strong in thee, our rock of ages, and may show forth in our lives the beauty of holiness; through Christ our Lord. Amen."},
+      {"id": "trinity-9", "title": "Ninth Sunday After Trinity (Confidence)", "colour": "Green", "text": "O Lord, who never failest to help and govern them who thou dost bring up in thy steadfast joy and love; may we abide forever under the protection of thy good providence, and be filled with perpetual reverence and love for thy holy name; through Christ our Lord. Amen."},
+      {"id": "trinity-10", "title": "Tenth Sunday After Trinity (Devotion)", "colour": "Green", "text": "Lord and Master, we thy servents continually do worship thee with heartfelt praise and thanksgiving; may our fervent adoration rise ever before thee like incense, until the light of our love becomes one with thine infinite light, thou who livest and reignest with the Father and the Holy Ghost, one God throughout all ages of ages. Amen."},
+      {"id": "trinity-11", "title": "Eleventh Sunday After Trinity (Discernment)", "colour": "Green", "text": "O God, whose never failing providence ordereth all things both in heaven and earth, grant that we may unfold within ourselves such discernment, that we may avoid those things that be hurtful to the soul, and seek only those things that give us strength to serve thee better; through Christ our Lord. Amen."},
+      {"id": "trinity-12", "title": "Twelfth Sunday After Trinity (Self-Dedication)", "colour": "Green", "text": "Almighty and everlasting God, grant that we may ever increase in faith, hope, and charity; and, that we may quickly attain that for which thou has destined us, may we love the path which thou hast ordained; through Christ our Lord. Amen."},
+      {"id": "trinity-13", "title": "Thirteenth Sunday After Trinity (Good Works)", "colour": "Green", "text": "Grant us, O Lord, to hold fast within our hearts thy love, which doth always prevent and follow us; that so, loving thee above all things, we may continually be given to all good works; through Christ our Lord. Amen."},
+      {"id": "trinity-14", "title": "Fourteenth Sunday After Trinity (Renewal of Heart)", "colour": "Green", "text": "O God, who in thy loving-kindness hast appointed for us a ministry of reconciliation, that by it our feet may be restored to the path wherein we should walk; grant us that, firmly resisting all temptation, we may follow that path unto its glorious end in thee; through Christ our Lord. Amen."},
+      {"id": "trinity-15", "title": "Fifteenth Sunday After Trinity (Eternality / Devotion to the Holy Spirit)", "colour": "Red", "text": "O Holy Spirit, the comforter of all that trust in thee, without whom nothing is strong, nothing is holy; increase and multiply within us thy heavenly wisdom; that, thou being our ruler and guide, we may so pass through things temporal as never to lose sight of the things eternal, and may ever live in the service of Christ our Lord, who with thee and the Almighty Father liveth and reigneth one God for evermore. Amen."},
+      {"id": "trinity-16", "title": "Sixteenth Sunday After Trinity (Justice)", "colour": "Green", "text": "O God, in whom is no variableness, neither shadow of turning; we lean upon thy justice as upon a pillar of thy throne; we thank and bless thee for thy holy law that changeth not, and pray for wisdom that under it we may live according to thy will, who livest and reignest, Father, Son, and Holy Spirit, one God for evermore. Amen."},
+      {"id": "trinity-17", "title": "Seventeenth Sunday After Trinity (Spiritual Progress)", "colour": "Green", "text": "Almighty God and loving Father, of whose only gift it cometh that thy faithful people do unto thee true and humble service; grant, we pray thee, that we may so loyally serve thee in this life that we may be numbered among thy leal and trusty soldiers throughout the ages of ages; through Christ our Lord. Amen."},
+      {"id": "trinity-18", "title": "Eighteenth Sunday After Trinity (Christ as Truth)", "colour": "Green", "text": "O Lord Christ, who art the way, the truth, and the life, grant that we may find strength to be true in thought, word, and deed, that so we may reach thee, the eternal truth, to whom be honor and glory for evermore. Amen."},
+      {"id": "trinity-19", "title": "Nineteenth Sunday After Trinity (Tact & Tolerance)", "colour": "Green", "text": "O God, who meetest every man upon that path by which he draweth nigh unto thee, grant us such a measure of thy wisdom that by our love and gentleness the wandering sheep be guided to thy fold; through Christ our Lord. Amen."},
+      {"id": "trinity-20", "title": "Twentieth Sunday After Trinity (Serenity)", "colour": "Green", "text": "Unchanging and immortal God, who reignest for ever serene above the waterfloods, grant us to gain and hold that holy peace which naught on earth can vex; through Christ the Prince of Peace, who liveth with thee and the Holy Ghost, for evermore. Amen."},
+      {"id": "trinity-21", "title": "Twenty-first Sunday After Trinity (Perseverance)", "colour": "Green", "text": "Lord of all power and might, who art the author and giver of all good things, may our hearts be so filled with gratitude to thee that we may continually increase in true religion, and from thine omnipotence may we draw strength to persevere; through Christ our Lord. Amen."},
+      {"id": "trinity-22", "title": "Twenty-second Sunday After Trinity (Right Energy)", "colour": "Green", "text": "Stir up, O Lord, we pray thee, the wills of thy faithful people, that they, plenteously bringing forth the fruit of good deeds, may become tireless workers in thy holy service; through Christ our Lord. Amen."},
+      {"id": "trinity-23", "title": "Twenty-third Sunday After Trinity (Precept and Practice)", "colour": "Green", "text": "Almighty God, the fountain of all wisdom, we pray thee that the words which we hear this day with our outward ears may through thy grace be so grafted inwardly in our hearts that they may bring forth in us the fruit of good living, to the honour and praise of thy name; through Christ our Lord. Amen."},
+      {"id": "trinity-24", "title": "Twenty-fourth Sunday After Trinity (Openness of Mind)", "colour": "Green", "text": "O Lord of Light unquenchable, grant unto thy people that with pure heart and open mind they may reverently receive thy holy word, truly serving thee in holiness and righteousness all the days of their life; through Christ our Lord. Amen."},
+      {"id": "sunday-before-advent", "title": "Sunday Next Before Advent (Dispelling Ignorance)", "colour": "Red", "rubric": "If there be more than 25 Sundays after Trinity, the services of some of those Sundays that were omitted after the Epiphany shall be used to supply as many as are wanting; and if there be fewer than 25 Sundays, those that remain over should be omitted, provided that this last collect shall always be used upon the Sunday next before Advent.", "text": "O Holy Spirit, breath of life and fire of love, touch our cold hearts, we pray thee, with the glow of that celestial flame, that by thine indwelling power we may shine forth as the sun to enlighten and encourage those our bretheren who are lost in the darkness of ignorance, and guide them to thee, who, with the Father and Son, art worshipped and glorified for ever. Amen."},
+      {"id": "christ-the-king", "title": "Feast of Christ the King (Alternative for Sunday Next Before Advent)", "colour": "White", "text": "Almighty and everlasting God, whose will it is to restore all things in thy well beloved Son, the King of kings and Lord of lords: Mercifully grant that the peoples of the earth, divided and enslaved by sin, may be freed and brought together under his most gracious rule; who liveth and reigneth with thee and the Holy Spirit, one God, now and for ever. Amen."}
+    ];
+
+    const COLLECTS_BY_ID = Object.fromEntries(TEMPORAL_COLLECTS.map(c => [c.id, c]));
+
+    function computeEasterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(Date.UTC(year, month - 1, day));
+    }
+
+    function addDaysUTC(dateObj, days) {
+      return new Date(Date.UTC(
+        dateObj.getUTCFullYear(),
+        dateObj.getUTCMonth(),
+        dateObj.getUTCDate() + days
+      ));
+    }
+
+    function diffDaysUTC(dateA, dateB) {
+      return Math.round((dateA.getTime() - dateB.getTime()) / 86400000);
+    }
+
+    function getAdventSunday(year) {
+      const christmas = new Date(Date.UTC(year, 11, 25));
+      const dow = christmas.getUTCDay();
+      const daysBackToFourthSunday = (dow === 0 ? 7 : dow) + 21;
+      return addDaysUTC(christmas, -daysBackToFourthSunday);
+    }
+
+    function resolveTemporalCollect(year, month, day) {
+      const target = new Date(Date.UTC(year, month - 1, day));
+      const easter = computeEasterSunday(year);
+      const advent1 = getAdventSunday(year);
+
+      const ashWednesday = addDaysUTC(easter, -46);
+      const inLent = target >= ashWednesday && target < easter;
+
+      let primaryId = null;
+      let liturgicalDayName = "";
+      let extraNote = "";
+
+      if (month === 1 && day === 1) {
+        primaryId = "new-year";
+        liturgicalDayName = "New Year's Day (1 January)";
+      } else if (month === 1 && day >= 2 && day <= 5) {
+        primaryId = "christmas";
+        liturgicalDayName = "Christmas Season";
+      } else if (month === 1 && day >= 6 && day <= 12) {
+        const epiphany = new Date(Date.UTC(year, 0, 6));
+        const epiphanyDow = epiphany.getUTCDay();
+        const daysToFirstSunAfter = epiphanyDow === 0 ? 7 : (7 - epiphanyDow);
+        const firstSunAfter = addDaysUTC(epiphany, daysToFirstSunAfter);
+        const secondSunAfter = addDaysUTC(firstSunAfter, 7);
+        if (target < secondSunAfter) {
+          primaryId = "epiphany";
+          liturgicalDayName = day === 6 ? "The Epiphany" : "Epiphanytide (Week of Epiphany / First Sunday After)";
+        }
+      }
+
+      if (!primaryId && target >= advent1) {
+        const christmas = new Date(Date.UTC(year, 11, 25));
+        if (target >= christmas) {
+          primaryId = "christmas";
+          liturgicalDayName = day === 25 ? "The Nativity / Christmas Day" : "Christmas Season";
+        } else {
+          const daysFromAdv1 = diffDaysUTC(target, advent1);
+          const advWeek = Math.floor(daysFromAdv1 / 7) + 1;
+          const dow = target.getUTCDay();
+          if (advWeek === 3 && (dow === 3 || dow === 5 || dow === 6)) {
+            primaryId = "advent-ember";
+            liturgicalDayName = "Advent Ember Day";
+          } else {
+            primaryId = `advent-${Math.min(advWeek, 4)}`;
+            const names = ["Advent Sunday", "Second Sunday in Advent", "Third Sunday in Advent", "Fourth Sunday in Advent"];
+            liturgicalDayName = names[Math.min(advWeek, 4) - 1] + (dow === 0 ? "" : " (Feria)");
+          }
+        }
+      }
+
+      if (!primaryId) {
+        const daysFromEaster = diffDaysUTC(target, easter);
+        const septuagesima = addDaysUTC(easter, -63);
+        const sexagesima = addDaysUTC(easter, -56);
+        const quinquagesima = addDaysUTC(easter, -49);
+        const palmSunday = addDaysUTC(easter, -7);
+        const maundyThursday = addDaysUTC(easter, -3);
+        const goodFriday = addDaysUTC(easter, -2);
+        const holySaturday = addDaysUTC(easter, -1);
+        const rogationSunday = addDaysUTC(easter, 35);
+        const ascension = addDaysUTC(easter, 39);
+        const whitsunday = addDaysUTC(easter, 49);
+        const trinitySunday = addDaysUTC(easter, 56);
+        const sundayNextBeforeAdvent = addDaysUTC(advent1, -7);
+
+        if (target < septuagesima) {
+          const epiphany = new Date(Date.UTC(year, 0, 6));
+          const epiphanyDow = epiphany.getUTCDay();
+          const firstSunAfter = addDaysUTC(epiphany, epiphanyDow === 0 ? 7 : (7 - epiphanyDow));
+          const weeksAfterFirst = Math.floor(diffDaysUTC(target, firstSunAfter) / 7);
+          const epiphanyIndex = Math.min(Math.max(weeksAfterFirst + 1, 2), 6);
+          primaryId = `epiphany-${epiphanyIndex}`;
+          liturgicalDayName = COLLECTS_BY_ID[primaryId].title;
+        } else if (target < sexagesima) {
+          primaryId = "septuagesima";
+          liturgicalDayName = "Septuagesima Week";
+        } else if (target < quinquagesima) {
+          primaryId = "sexagesima";
+          liturgicalDayName = "Sexagesima Week";
+        } else if (target < ashWednesday) {
+          primaryId = "quinquagesima";
+          liturgicalDayName = "Quinquagesima (Shrovetide)";
+        } else if (daysFromEaster === -46) {
+          primaryId = "ash-wednesday";
+          liturgicalDayName = "Ash Wednesday / First Day of Lent";
+        } else if (target < palmSunday) {
+          const lent1 = addDaysUTC(easter, -42);
+          if (target < lent1) {
+            primaryId = "ash-wednesday";
+            liturgicalDayName = "Days after Ash Wednesday";
+          } else {
+            const lentWeek = Math.floor(diffDaysUTC(target, lent1) / 7) + 1;
+            const dow = target.getUTCDay();
+            if (lentWeek === 1 && (dow === 3 || dow === 5 || dow === 6)) {
+              primaryId = "lent-ember";
+              liturgicalDayName = "Lenten Ember Day";
+            } else {
+              primaryId = `lent-${lentWeek}`;
+              liturgicalDayName = COLLECTS_BY_ID[primaryId].title;
+            }
+          }
+        } else if (target < maundyThursday) {
+          primaryId = "palm-sunday";
+          liturgicalDayName = "Holy Week (Palm Sunday – Wednesday)";
+        } else if (daysFromEaster === -3) {
+          primaryId = "maundy-thursday";
+          liturgicalDayName = "Maundy Thursday";
+        } else if (daysFromEaster === -2) {
+          primaryId = "good-friday";
+          liturgicalDayName = "Good Friday";
+        } else if (daysFromEaster === -1) {
+          primaryId = "holy-saturday";
+          liturgicalDayName = "Holy Saturday";
+        } else if (daysFromEaster >= 0 && daysFromEaster < 7) {
+          primaryId = "easter";
+          liturgicalDayName = daysFromEaster === 0 ? "Easter Sunday" : "Easter Week";
+        } else if (target < rogationSunday) {
+          const easterWeek = Math.floor(daysFromEaster / 7);
+          primaryId = `easter-${easterWeek}`;
+          liturgicalDayName = COLLECTS_BY_ID[primaryId].title;
+        } else if (daysFromEaster === 35) {
+          primaryId = "rogation-sunday";
+          liturgicalDayName = "Rogation Sunday";
+        } else if (daysFromEaster >= 36 && daysFromEaster <= 38) {
+          primaryId = "rogation-days";
+          liturgicalDayName = "Rogation Days";
+        } else if (daysFromEaster >= 39 && daysFromEaster < 42) {
+          primaryId = "ascension";
+          liturgicalDayName = daysFromEaster === 39 ? "Ascension Day" : "Ascensiontide";
+        } else if (target < whitsunday) {
+          primaryId = "ascension-sunday";
+          liturgicalDayName = "Sunday After Ascension Day";
+        } else if (target < trinitySunday) {
+          const dow = target.getUTCDay();
+          if (dow === 3 || dow === 5 || dow === 6) {
+            primaryId = "whit-ember";
+            liturgicalDayName = "Ember Day in Whit Week";
+          } else {
+            primaryId = "whitsunday";
+            liturgicalDayName = daysFromEaster === 49 ? "Whitsunday" : "Whit Week";
+          }
+        } else if (daysFromEaster >= 56 && daysFromEaster < 63) {
+          primaryId = "trinity";
+          liturgicalDayName = daysFromEaster === 56 ? "Trinity Sunday" : "Trinity Week";
+        } else if (target >= sundayNextBeforeAdvent) {
+          primaryId = "sunday-before-advent";
+          liturgicalDayName = "Sunday Next Before Advent (Stir-up Sunday)";
+          extraNote = "Note: The Feast of Christ the King may alternatively be observed on this Sunday.";
+        } else {
+          const trinWeek = Math.floor((daysFromEaster - 56) / 7);
+          if (trinWeek <= 24) {
+            primaryId = `trinity-${trinWeek}`;
+            liturgicalDayName = COLLECTS_BY_ID[primaryId].title;
+          } else {
+            const overflowIndex = trinWeek === 25 ? 5 : 6;
+            primaryId = `epiphany-${overflowIndex}`;
+            liturgicalDayName = `Sunday After Trinity (supplied from ${COLLECTS_BY_ID[primaryId].title})`;
+            extraNote = "Rubric: When there are more than 25 Sundays after Trinity, omitted Sundays after Epiphany supply those wanting before the Sunday Next Before Advent.";
+          }
+        }
+      }
+
+      const primary = COLLECTS_BY_ID[primaryId] || TEMPORAL_COLLECTS[0];
+      const includeLentDaily = inLent && primary.id !== "ash-wednesday";
+      const lentDaily = includeLentDaily ? COLLECTS_BY_ID["ash-wednesday"] : null;
+
+      return {
+        primary,
+        lentDaily,
+        liturgicalDayName,
+        extraNote
+      };
+    }
+
+    const PROPER_PSALMS = {
+      "christmas": {
+        label: "Christmas Day",
+        morning: "Psalms 19, 45, 85",
+        evening: "Psalms 89, 110, 132"
+      },
+      "ash-wednesday": {
+        label: "Ash Wednesday",
+        morning: "Psalms 6, 32, 38",
+        evening: "Psalms 102, 130, 143"
+      },
+      "good-friday": {
+        label: "Good Friday",
+        morning: "Psalms 22, 40, 54",
+        evening: "Psalms 69, 88"
+      },
+      "easter": {
+        label: "Easter Day",
+        morning: "Psalms 2, 57, 111",
+        evening: "Psalms 113, 114, 118"
+      },
+      "ascension": {
+        label: "Ascension Day",
+        morning: "Psalms 8, 15, 21",
+        evening: "Psalms 24, 47, 108"
+      },
+      "whitsunday": {
+        label: "Whitsunday (Pentecost)",
+        morning: "Psalms 48, 68",
+        evening: "Psalms 104, 145"
+      }
+    };
+
+    function resolveProperPsalms(year, month, day) {
+      const target = new Date(Date.UTC(year, month - 1, day));
+      const easter = computeEasterSunday(year);
+      const daysFromEaster = diffDaysUTC(target, easter);
+
+      if (month === 12 && day === 25) return PROPER_PSALMS["christmas"];
+      if (daysFromEaster === -46) return PROPER_PSALMS["ash-wednesday"];
+      if (daysFromEaster === -2) return PROPER_PSALMS["good-friday"];
+      if (daysFromEaster === 0) return PROPER_PSALMS["easter"];
+      if (daysFromEaster === 39) return PROPER_PSALMS["ascension"];
+      if (daysFromEaster === 49) return PROPER_PSALMS["whitsunday"];
+      return null;
+    }
+
+    let currentSession = "morning";
+
+    function getLocalDateInputValue(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function defaultSessionForDate(d = new Date()) {
+      return d.getHours() < 12 ? "morning" : "evening";
+    }
+
+    function setSession(session) {
+      currentSession = session;
+      document.getElementById("btnMorning").classList.toggle("active", session === "morning");
+      document.getElementById("btnEvening").classList.toggle("active", session === "evening");
+      renderOffice();
+    }
+
+    function resetToNow() {
+      const now = new Date();
+      document.getElementById("datePicker").value = getLocalDateInputValue(now);
+      document.getElementById("collectSelect").value = "auto";
+      setSession(defaultSessionForDate(now));
+      updateClockBanner(now);
+    }
+
+    function updateClockBanner(now = new Date()) {
+      const formatted = now.toLocaleString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const autoOffice = now.getHours() < 12 ? "Morning Prayer (before noon)" : "Evening Prayer (noon or after)";
+      document.getElementById("localClockInfo").textContent =
+        `Current local time: ${formatted} — Default office for this time of day: ${autoOffice}.`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJsSingleQuote(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function renderVersicle(speaker, text) {
+      return `<p class="versicle"><strong>${escapeHtml(speaker)}:</strong> ${escapeHtml(text)}</p>`;
+    }
+
+    function renderOffice() {
+      const dateVal = document.getElementById("datePicker").value;
+      if (!dateVal) return;
+
+      const [yyyyStr, mm, dd] = dateVal.split("-");
+      const yearNum = parseInt(yyyyStr, 10);
+      const monthNum = parseInt(mm, 10);
+      const dayNum = parseInt(dd, 10);
+      const autoCollectInfo = resolveTemporalCollect(yearNum, monthNum, dayNum);
+      const selectedCollectId = document.getElementById("collectSelect").value;
+      const isManualCollect = selectedCollectId && selectedCollectId !== "auto";
+      const firstCollect = isManualCollect
+        ? (COLLECTS_BY_ID[selectedCollectId] || autoCollectInfo.primary)
+        : autoCollectInfo.primary;
+      const showLentDaily = !isManualCollect && autoCollectInfo.lentDaily;
+      const colourMap = {
+        "Violet": "#6b3fa0",
+        "Rose": "#c96b88",
+        "White": "#f4f1ea",
+        "Green": "#2f6f44",
+        "Red": "#9e2a2b"
+      };
+      const dotHex = colourMap[firstCollect.colour] || "#888";
+      const seasonSubtitle = isManualCollect
+        ? `Manual Collect Override: ${firstCollect.title} (${firstCollect.colour})`
+        : `${autoCollectInfo.liturgicalDayName} — Liturgical Colour: ${firstCollect.colour}`;
+      const mdKey = `${mm}-${dd}`;
+      const entry = LECTIONARY[mdKey] || LECTIONARY["01-01"];
+
+      const isMorning = currentSession === "morning";
+      const officeTitle = isMorning ? "MORNING PRAYER" : "EVENING PRAYER";
+      const properPsalmEntry = resolveProperPsalms(yearNum, monthNum, dayNum);
+      const cyclePsalmsRef = isMorning ? entry.morningPsalms : entry.eveningPsalms;
+      const psalmsRef = properPsalmEntry
+        ? (isMorning ? properPsalmEntry.morning : properPsalmEntry.evening)
+        : cyclePsalmsRef;
+      const otRef = isMorning ? entry.morningOT : entry.eveningOT;
+      const ntRef = isMorning ? entry.morningNT : entry.eveningNT;
+
+      const isFeb29Penitential = (mdKey === "02-29" && !properPsalmEntry);
+      const leapPsalmsHeading = isFeb29Penitential
+        ? (entry.leapPsalmsLabel || "Proper Psalms for 29 February (Penitential)")
+        : null;
+
+      const leapNotice = entry.isLeapFallback
+        ? `<div class="note-banner"><strong>Leap Day Note:</strong> 29 February uses the 28 February cycle slot so the 365-day sequence remains aligned across the year.</div>`
+        : "";
+
+      function renderScriptureBlocks(blocks, addGloria) {
+        return blocks.map(b => {
+          const head = b.heading ? `<div class="subhead">${escapeHtml(b.heading)}</div>` : "";
+          const versesHtml = b.verses.map(v => `<p class="verse">${escapeHtml(v)}</p>`).join("");
+          const gloria = addGloria
+            ? `<p class="rubric">Glory be to the Father, and to the Son: and to the Holy Ghost; As it was in the beginning, is now, and ever shall be: world without end. Amen.</p>`
+            : "";
+          return head + versesHtml + gloria;
+        }).join("");
+      }
+
+      const seasonFlags = isLentOrAdventDate(yearNum, monthNum, dayNum);
+      const useBenediciteInMorning = seasonFlags.isPenitentialSeason;
+      const weekdayCanticle = isMorning ? isWeekdayCanticleEligible(yearNum, monthNum, dayNum) : null;
+      const weekdayChoice = weekdayCanticle ? window.getWeekdayCanticleChoice() : "tedeum";
+      const useWeekdayCanticle = Boolean(isMorning && !useBenediciteInMorning && weekdayCanticle && weekdayChoice === "weekday");
+
+      const coverdaleBlocks = getCoverdalePsalmBlocks(psalmsRef);
+      const psalmBlockHtml = coverdaleBlocks
+        ? renderScriptureBlocks(coverdaleBlocks, true)
+        : `<p class="rubric">Read ${properPsalmEntry ? "Proper Psalms appointed for " + escapeHtml(properPsalmEntry.label) : (isFeb29Penitential ? escapeHtml(leapPsalmsHeading) : "appointed Coverdale Psalms")}: <strong>${escapeHtml(psalmsRef)}</strong> from the Book of Common Prayer (Coverdale Psalter). Conclude with <em>Glory be to the Father...</em></p>`;
+
+      const otUrl = buildRsvceOnlineUrl(otRef);
+      const ntUrl = buildRsvceOnlineUrl(ntRef);
+      const otSafeArg = escapeJsSingleQuote(otRef);
+      const ntSafeArg = escapeJsSingleQuote(ntRef);
+
+      const firstLessonHtml = `
+        <div class="lesson-card">
+          <p class="liturgy" style="margin-bottom:8px;"><strong>First Lesson (Old Testament / Apocrypha):</strong> ${escapeHtml(otRef)} — <em>Revised Standard Version Catholic Edition (RSVCE)</em></p>
+          <a href="${escapeHtml(otUrl)}" target="RSVCE_Bible_Reader" rel="noopener noreferrer" class="lesson-popup-btn" onclick="return openRsvcePopup('${otSafeArg}');">Open ${escapeHtml(otRef)} in Pop-Up Reader (RSVCE)</a>
+        </div>
+        <p class="rubric">Here endeth the First Lesson.</p>
+      `;
+
+      const secondLessonHtml = `
+        <div class="lesson-card">
+          <p class="liturgy" style="margin-bottom:8px;"><strong>Second Lesson (New Testament):</strong> ${escapeHtml(ntRef)} — <em>Revised Standard Version Catholic Edition (RSVCE)</em></p>
+          <a href="${escapeHtml(ntUrl)}" target="RSVCE_Bible_Reader" rel="noopener noreferrer" class="lesson-popup-btn" onclick="return openRsvcePopup('${ntSafeArg}');">Open ${escapeHtml(ntRef)} in Pop-Up Reader (RSVCE)</a>
+        </div>
+        <p class="rubric">Here endeth the Second Lesson.</p>
+      `;
+
+      const veniteTitle = "CANTICLE: VENITE, EXULTEMUS DOMINO (PSALM 95:1–7, 8–11)";
+      const veniteVerses = [
+        "1 O come, let us sing unto the Lord : let us heartily rejoice in the strength of our salvation.",
+        "2 Let us come before his presence with thanksgiving : and shew ourselves glad in him with psalms.",
+        "3 For the Lord is a great God : and a great King above all gods.",
+        "4 In his hand are all the corners of the earth : and the strength of the hills is his also.",
+        "5 The sea is his, and he made it : and his hands prepared the dry land.",
+        "6 O come, let us worship and fall down : and kneel before the Lord our Maker.",
+        "7 For he is the Lord our God : and we are the people of his pasture, and the sheep of his hand.",
+        "8 To-day if ye will hear his voice, harden not your hearts : as in the provocation, and as in the day of temptation in the wilderness;",
+        "9 When your fathers tempted me : proved me, and saw my works.",
+        "10 Forty years long was I grieved with this generation, and said : It is a people that do err in their hearts, for they have not known my ways;",
+        "11 Unto whom I sware in my wrath : that they should not enter into my rest."
+      ];
+
+      const canticle1Title = isMorning
+        ? (useBenediciteInMorning
+          ? "CANTICLE: BENEDICITE, OMNIA OPERA DOMINI (SONG OF THE THREE YOUNG MEN)"
+          : (useWeekdayCanticle ? weekdayCanticle.title : "CANTICLE: TE DEUM LAUDAMUS"))
+        : "CANTICLE: MAGNIFICAT (ST LUKE 1:46–55)";
+      const benediciteChoice = (isMorning && useBenediciteInMorning) ? window.getBenediciteVersion() : "default";
+      const activeBenediciteVerses = (benediciteChoice === "short") ? BENEDICITE_SHORT_VERSES : BENEDICITE_VERSES;
+      const canticle1Verses = isMorning
+        ? (useBenediciteInMorning
+          ? activeBenediciteVerses
+          : (useWeekdayCanticle ? weekdayCanticle.lines : TE_DEUM_VERSES))
+        : [
+          "46 My soul doth magnify the Lord : and my spirit hath rejoiced in God my Saviour.",
+          "47 For he hath regarded : the lowliness of his hand-maiden.",
+          "48 For behold, from henceforth : all generations shall call me blessed.",
+          "49 For he that is mighty hath magnified me : and holy is his Name.",
+          "50 And his mercy is on them that fear him : throughout all generations.",
+          "51 He hath shewed strength with his arm : he hath scattered the proud in the imagination of their hearts.",
+          "52 He hath put down the mighty from their seat : and hath exalted the humble and meek.",
+          "53 He hath filled the hungry with good things : and the rich he hath sent empty away.",
+          "54–55 He remembering his mercy hath holpen his servant Israel : as he promised to our forefathers, Abraham and his seed, for ever."
+        ];
+      const canticle1HasGloria = true;
+      const canticle1SeasonNote = (isMorning && useBenediciteInMorning)
+        ? `<p class="rubric">Seasonal Rubric (${seasonFlags.isLent ? "Lent" : "Advent"}): Benedicite, omnia opera Domini is said in place of Te Deum laudamus.</p>
+           <div class="benedicite-selector no-print" style="margin: 8px 0 12px 0; font-family: Georgia, serif; font-size: 0.92rem;">
+             <label for="benediciteVersionSelect" style="font-weight: bold; margin-right: 6px;">Canticle Form:</label>
+             <select id="benediciteVersionSelect" onchange="window.setBenediciteVersion(this.value)" style="font-family: Georgia, serif; font-size: 0.92rem; padding: 3px 8px; border-radius: 4px; border: 1px solid #bfb8aa; background: #fffdf9;">
+               <option value="default" ${benediciteChoice === "default" ? "selected" : ""}>Default (Full 32-verse Benedicite)</option>
+               <option value="short" ${benediciteChoice === "short" ? "selected" : ""}>Shorter Benedicite</option>
+             </select>
+           </div>`
+        : ((isMorning && weekdayCanticle)
+          ? `<div class="benedicite-selector no-print" style="margin: 8px 0 12px 0; font-family: Georgia, serif; font-size: 0.92rem;">
+               <label for="weekdayCanticleSelect" style="font-weight: bold; margin-right: 6px;">Morning Canticle (${escapeHtml(weekdayCanticle.dayName)}):</label>
+               <select id="weekdayCanticleSelect" onchange="window.setWeekdayCanticleChoice(this.value)" style="font-family: Georgia, serif; font-size: 0.92rem; padding: 3px 8px; border-radius: 4px; border: 1px solid #bfb8aa; background: #fffdf9;">
+                 <option value="tedeum" ${weekdayChoice === "tedeum" ? "selected" : ""}>Te Deum laudamus (Default)</option>
+                 <option value="weekday" ${weekdayChoice === "weekday" ? "selected" : ""}>${escapeHtml(weekdayCanticle.title.replace(/^CANTICLE:\s*/i, ""))}</option>
+               </select>
+             </div>`
+          : "");
+
+      const canticle2Title = isMorning ? "CANTICLE: BENEDICTUS (ST LUKE 1:68–79)" : "CANTICLE: NUNC DIMITTIS (ST LUKE 2:29–32)";
+      const canticle2Verses = isMorning
+        ? [
+          "68 Blessed be the Lord God of Israel : for he hath visited, and redeemed his people;",
+          "69 And hath raised up a mighty salvation for us : in the house of his servant David;",
+          "70 As he spake by the mouth of his holy Prophets : which have been since the world began;",
+          "71 That we should be saved from our enemies : and from the hands of all that hate us;",
+          "72 To perform the mercy promised to our forefathers : and to remember his holy Covenant;",
+          "73 To perform the oath which he sware to our forefather Abraham : that he would give us;",
+          "74 That we being delivered out of the hands of our enemies : might serve him without fear;",
+          "75 In holiness and righteousness before him : all the days of our life.",
+          "76 And thou, Child, shalt be called the Prophet of the Highest : for thou shalt go before the face of the Lord to prepare his ways;",
+          "77 To give knowledge of salvation unto his people : for the remission of their sins,",
+          "78 Through the tender mercy of our God : whereby the day-spring from on high hath visited us;",
+          "79 To give light to them that sit in darkness, and in the shadow of death : and to guide our feet into the way of peace."
+        ]
+        : [
+          "29 Lord, now lettest thou thy servant depart in peace : according to thy word.",
+          "30 For mine eyes have seen : thy salvation,",
+          "31 Which thou hast prepared : before the face of all people;",
+          "32 To be a light to lighten the Gentiles : and to be the glory of thy people Israel."
+        ];
+
+      const renderCanticleHtml = (verses, includeGloria = true) =>
+        verses.map(v => `<p class="verse">${escapeHtml(v)}</p>`).join("") +
+        (includeGloria
+          ? `<p class="rubric">Glory be to the Father, and to the Son: and to the Holy Ghost; As it was in the beginning, is now, and ever shall be: world without end. Amen.</p>`
+          : "");
+
+      const thirdCollectTitle = isMorning ? "The Third Collect, for Grace" : "The Third Collect, for Aid against all Perils";
+      const thirdCollectText = isMorning
+        ? "O Lord, our heavenly Father, Almighty and everlasting God, who hast safely brought us to the beginning of this day; Defend us in the same with thy mighty power; and grant that this day we fall into no sin, neither run into any kind of danger; but that all our doings may be ordered by thy governance, to do always that is righteous in thy sight; through Jesus Christ our Lord. Amen."
+        : "Lighten our darkness, we beseech thee, O Lord; and by thy great mercy defend us from all perils and dangers of this night; for the love of thy only Son, our Saviour, Jesus Christ. Amen.";
+
+      document.getElementById("officeOutput").innerHTML = `
+        ${leapNotice}
+        <div class="office-header">
+          <h2>AN ORDER FOR ${officeTitle}</h2>
+          <div class="office-sub">${escapeHtml(entry.dateLabel)} ${yearNum} (Day ${entry.day} of 365${isFeb29Penitential ? ` &bull; ${escapeHtml(leapPsalmsHeading)}` : ` &bull; Psalm Week ${entry.psalmWeek}, Day ${entry.psalmDay}`})</div>
+          <div class="liturgical-badge"><span class="colour-dot" style="background:${dotHex};"></span>${escapeHtml(seasonSubtitle)}</div>
+        </div>
+
+        <div class="readings-box">
+          <strong>Appointed Readings:</strong><br />
+          <strong>${properPsalmEntry ? "Proper Psalms" : (isFeb29Penitential ? escapeHtml(leapPsalmsHeading) : "Psalms (Coverdale)")}:</strong> ${escapeHtml(psalmsRef)} &nbsp;|&nbsp;
+          <strong>First Lesson:</strong> <a href="${escapeHtml(otUrl)}" target="RSVCE_Bible_Reader" rel="noopener noreferrer" class="readings-inline-link" onclick="return openRsvcePopup('${otSafeArg}');">${escapeHtml(otRef)} (RSVCE)</a> &nbsp;|&nbsp;
+          <strong>Second Lesson:</strong> <a href="${escapeHtml(ntUrl)}" target="RSVCE_Bible_Reader" rel="noopener noreferrer" class="readings-inline-link" onclick="return openRsvcePopup('${ntSafeArg}');">${escapeHtml(ntRef)} (RSVCE)</a>
+        </div>
+
+        <h3 class="section-title">1. OPENING SENTENCES</h3>
+        <p class="rubric">The sacrifices of God are a broken spirit: a broken and a contrite heart, O God, thou wilt not despise. (Psalm 51:17)</p>
+        <p class="rubric">I will arise, and go to my father, and will say unto him, Father, I have sinned against heaven, and before thee, and am no more worthy to be called thy son. (St Luke 15:18–19)</p>
+
+        <h3 class="section-title">2. CONFESSION OF SINS</h3>
+        <p class="liturgy">Almighty and most merciful Father; We have erred, and strayed from thy ways like lost sheep. We have followed too much the devices and desires of our own hearts. We have offended against thy holy laws. We have left undone those things which we ought to have done; And we have done those things which we ought not to have done; And there is no health in us. But thou, O Lord, have mercy upon us, miserable offenders. Spare thou them, O God, which confess their faults. Restore thou them that are penitent; According to thy promises declared unto mankind in Christ Jesu our Lord. And grant, O most merciful Father, for his sake; That we may hereafter live a godly, righteous, and sober life, To the glory of thy holy Name. Amen.</p>
+        <p class="liturgy">Grant, we beseech thee, merciful Lord, to thy faithful people pardon and peace, that they may be cleansed from all their sins, and serve thee with a quiet mind; through Jesus Christ our Lord. Amen.</p>
+
+        <h3 class="section-title">3. OPENING VERSICLES AND GLORIA</h3>
+        ${renderVersicle("Officiant", "O Lord, open thou our lips.")}
+        ${renderVersicle("Response", "And our mouth shall shew forth thy praise.")}
+        ${renderVersicle("Officiant", "O God, make speed to save us.")}
+        ${renderVersicle("Response", "O Lord, make haste to help us.")}
+        ${renderVersicle("Officiant", "Glory be to the Father, and to the Son: and to the Holy Ghost;")}
+        ${renderVersicle("Response", "As it was in the beginning, is now, and ever shall be: world without end. Amen.")}
+        ${renderVersicle("Officiant", "Praise ye the Lord.")}
+        ${renderVersicle("Response", "The Lord's Name be praised.")}
+
+        ${isMorning ? `<h3 class="section-title">INVITATORY: ${veniteTitle}</h3>
+        ${renderCanticleHtml(veniteVerses, true)}` : ""}
+
+        <h3 class="section-title">4. ${isFeb29Penitential ? escapeHtml(leapPsalmsHeading.toUpperCase()) : "THE APPOINTED PSALMODY (COVERDALE)"}: ${escapeHtml(psalmsRef.toUpperCase())}</h3>
+        ${psalmBlockHtml}
+
+        <h3 class="section-title">5. FIRST LESSON: ${escapeHtml(otRef.toUpperCase())}</h3>
+        ${firstLessonHtml}
+
+        <h3 class="section-title">6. ${canticle1Title}</h3>
+        ${canticle1SeasonNote}
+        ${renderCanticleHtml(canticle1Verses, canticle1HasGloria)}
+
+        <h3 class="section-title">7. SECOND LESSON: ${escapeHtml(ntRef.toUpperCase())}</h3>
+        ${secondLessonHtml}
+
+        <h3 class="section-title">8. ${canticle2Title}</h3>
+        ${renderCanticleHtml(canticle2Verses)}
+
+        ${(() => {
+          const storageKey = "alan_lectionary_creed_v1";
+          let choice = "apostles";
+          try {
+            const saved = localStorage.getItem(storageKey);
+            if (saved === "liberal_catholic") choice = "liberal_catholic";
+          } catch (e) {}
+
+          window.setCreedChoice = function (value) {
+            const normalized = value === "liberal_catholic" ? "liberal_catholic" : "apostles";
+            try {
+              localStorage.setItem(storageKey, normalized);
+            } catch (e) {}
+            if (typeof renderOffice === "function") {
+              renderOffice();
+            } else if (typeof updateOffice === "function") {
+              updateOffice();
+            } else if (typeof render === "function") {
+              render();
+            }
+          };
+
+          const useLiberalCatholic = choice === "liberal_catholic";
+          const headingTitle = useLiberalCatholic ? "9. THE LIBERAL CATHOLIC CREED" : "9. THE APOSTLES' CREED";
+
+          const selectorHtml = `<label class="no-print" style="margin-left:10px;font-size:0.85em;font-weight:normal;">
+            Creed:
+            <select onchange="window.setCreedChoice(this.value)" style="margin-left:4px;">
+              <option value="apostles"${!useLiberalCatholic ? " selected" : ""}>Apostles' Creed</option>
+              <option value="liberal_catholic"${useLiberalCatholic ? " selected" : ""}>Liberal Catholic Creed</option>
+            </select>
+          </label>`;
+
+          const creedBodyHtml = useLiberalCatholic
+            ? `<p class="liturgy">We place our trust in God, the holy and all-glorious Trinity, Who dwelleth in the Spirit of man.</p>
+               <p class="liturgy">We place our trust in Christ, the Lord of love and wisdom, first among many brethren, Who leadeth us to the glory of the Father, and is Himself the Way, the Truth and the Life.</p>
+               <p class="liturgy">We place our trust in the Law of Good which rules the world; we strive towards the ancient narrow Path that leads to life eternal; we know that we serve our Master best when we serve our brother man. So shall His power rest upon us, + and peace for evermore. Amen.</p>`
+            : `<p class="liturgy">I believe in God the Father Almighty, Maker of heaven and earth: And in Jesus Christ his only Son our Lord, Who was conceived by the Holy Ghost, Born of the Virgin Mary, Suffered under Pontus Pilate, Was crucified, dead, and buried, He descended into hell; The third day he rose again from the dead, He ascended into heaven, And sitteth on the right hand of God the Father Almighty; From thence he shall come to judge the quick and the dead. I believe in the Holy Ghost; The holy Catholick Church; The Communion of Saints; The Forgiveness of sins; The Resurrection of the body, And the life everlasting. Amen.</p>`;
+
+          return `
+            <h3 class="section-title">${headingTitle}${selectorHtml}</h3>
+            ${creedBodyHtml}
+          `;
+        })()}
+
+        ${(() => {
+          const isEvening = currentSession === "evening";
+          const storageKey = isEvening
+            ? "alan_lectionary_evening_suffrages_v1"
+            : "alan_lectionary_morning_suffrages_v1";
+
+          let choice = "default";
+          try {
+            const saved = localStorage.getItem(storageKey);
+            if (isEvening && saved === "evening_petitions") choice = "evening_petitions";
+            if (!isEvening && saved === "morning_statutes") choice = "morning_statutes";
+          } catch (e) {}
+
+          window.setSuffragesChoice = function (sessionName, value) {
+            const key =
+              sessionName === "evening"
+                ? "alan_lectionary_evening_suffrages_v1"
+                : "alan_lectionary_morning_suffrages_v1";
+            try {
+              localStorage.setItem(key, value);
+            } catch (e) {}
+            if (typeof renderOffice === "function") {
+              renderOffice();
+            } else if (typeof updateOffice === "function") {
+              updateOffice();
+            } else if (typeof render === "function") {
+              render();
+            }
+          };
+
+          const useEveningPetitions = isEvening && choice === "evening_petitions";
+          const useMorningStatutes = !isEvening && choice === "morning_statutes";
+
+          const selectorHtml = isEvening
+            ? `<label class="no-print" style="margin-left:10px;font-size:0.85em;font-weight:normal;">
+                 Suffrages:
+                 <select onchange="window.setSuffragesChoice('evening', this.value)" style="margin-left:4px;">
+                   <option value="default"${!useEveningPetitions ? " selected" : ""}>O Lord, shew thy...</option>
+                   <option value="evening_petitions"${useEveningPetitions ? " selected" : ""}>That this evening...</option>
+                 </select>
+               </label>`
+            : `<label class="no-print" style="margin-left:10px;font-size:0.85em;font-weight:normal;">
+                 Suffrages:
+                 <select onchange="window.setSuffragesChoice('morning', this.value)" style="margin-left:4px;">
+                   <option value="default"${!useMorningStatutes ? " selected" : ""}>O Lord, shew thy...</option>
+                   <option value="morning_statutes"${useMorningStatutes ? " selected" : ""}>Teach me, O Lord...</option>
+                 </select>
+               </label>`;
+
+          let postLordsPrayerSuffragesHtml;
+
+          if (useEveningPetitions) {
+            postLordsPrayerSuffragesHtml = [
+              renderVersicle("V.", "That this evening may be holy, good, and peaceful,"),
+              renderVersicle("R.", "We pray to thee, O Lord."),
+              renderVersicle("V.", "That thy holy angels may lead us in paths of peace and goodwill,"),
+              renderVersicle("R.", "We pray to thee, O Lord."),
+              renderVersicle("V.", "That we may be pardoned and forgiven for our sins and offenses,"),
+              renderVersicle("R.", "We pray to thee, O Lord."),
+              renderVersicle("V.", "That there may be peace to thy Church and to the whole world,"),
+              renderVersicle("R.", "We pray to thee, O Lord."),
+              renderVersicle("V.", "That we may depart this life in thy faith and fear, and not be condemned before the great judgment seat of Christ,"),
+              renderVersicle("R.", "We pray to thee, O Lord."),
+              renderVersicle("V.", "That we may be bound together by thy Holy Spirit in the communion of Our Lady, [St N.] and all thy saints, entrusting one another and all our life to Christ,"),
+              renderVersicle("R.", "We pray to thee, O Lord.")
+            ].join("\n ");
+          } else if (useMorningStatutes) {
+            postLordsPrayerSuffragesHtml = [
+              renderVersicle("V.", "Teach me, O Lord, the way of thy statutes;"),
+              renderVersicle("R.", "Lead me in the path of thy commandments."),
+              renderVersicle("V.", "Give me understanding, that I may keep thy law"),
+              renderVersicle("R.", "and observe it with my whole heart."),
+              renderVersicle("V.", "Incline my heart to thy testimonies,"),
+              renderVersicle("R.", "and give me life in thy ways."),
+              renderVersicle("V.", "Confirm to thy servant thy promise,"),
+              renderVersicle("R.", "for thy ordinances are good."),
+              renderVersicle("V.", "Behold, I long for thy precepts;"),
+              renderVersicle("R.", "in thy righteousness give me life!")
+            ].join("\n ");
+          } else {
+            postLordsPrayerSuffragesHtml = [
+              renderVersicle("V.", "O Lord, shew thy mercy upon us."),
+              renderVersicle("R.", "And grant us thy salvation."),
+              renderVersicle("V.", "O Lord, save the King / those who govern us."),
+              renderVersicle("R.", "And mercifully hear us when we call upon thee."),
+              renderVersicle("V.", "Endue thy Ministers with righteousness."),
+              renderVersicle("R.", "And make thy chosen people joyful."),
+              renderVersicle("V.", "O Lord, save thy people."),
+              renderVersicle("R.", "And bless thine inheritance."),
+              renderVersicle("V.", "Give peace in our time, O Lord."),
+              renderVersicle("R.", "Because there is none other that fighteth for us, but only thou, O God."),
+              renderVersicle("V.", "O God, make clean our hearts within us."),
+              renderVersicle("R.", "And take not thy Holy Spirit from us.")
+            ].join("\n ");
+          }
+
+          return `
+            <h3 class="section-title">10. PRAYERS AND SUFFRAGES${selectorHtml}</h3>
+            ${renderVersicle("V.", "The Lord be with you.")}
+            ${renderVersicle("R.", "And with thy spirit.")}
+            ${renderVersicle("V.", "Let us pray.")}
+            ${renderVersicle("...", "Lord, have mercy upon us.")}
+            ${renderVersicle("V.", "Christ, have mercy upon us.")}
+            ${renderVersicle("R.", "Lord, have mercy upon us.")}
+            <p class="liturgy">Our Father, which art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done, in earth as it is in heaven. Give us this day our daily bread. And forgive us our trespasses, As we forgive them that trespass against us. And lead us not into temptation; But deliver us from evil. Amen.</p>
+            ${postLordsPrayerSuffragesHtml}
+          `;
+        })()}
+
+        <h3 class="section-title">11. THE COLLECTS</h3>
+        <div class="subhead">The First Collect — ${escapeHtml(firstCollect.title)} (${escapeHtml(firstCollect.colour)})</div>
+        <p class="liturgy">${escapeHtml(firstCollect.text)}</p>
+        ${firstCollect.rubric ? `<p class="collect-rubric-note">${escapeHtml(firstCollect.rubric)}</p>` : ""}
+        ${(!isManualCollect && autoCollectInfo.extraNote) ? `<p class="collect-rubric-note">${escapeHtml(autoCollectInfo.extraNote)}</p>` : ""}
+        ${showLentDaily ? `
+        <div class="subhead">Lenten Daily Collect — ${escapeHtml(autoCollectInfo.lentDaily.title)}</div>
+        <p class="liturgy">${escapeHtml(autoCollectInfo.lentDaily.text)}</p>
+        ` : ""}
+        <div class="subhead">The Second Collect, for Peace</div>
+        <p class="liturgy">O God, from whom all holy desires, all good counsels, and all just works do proceed; Give unto thy servants that peace which the world cannot give; that both our hearts may be set to obey thy commandments, and also that by thee we being defended from the fear of our enemies may pass our time in rest and quietness; through the merits of Jesus Christ our Saviour. Amen.</p>
+        <div class="subhead">${escapeHtml(thirdCollectTitle)}</div>
+        <p class="liturgy">${escapeHtml(thirdCollectText)}</p>
+
+        <h3 class="section-title">12. INTERCESSIONS AND CONCLUSION</h3>
+        <p class="rubric">Here follow silent or spoken intercessions for the Church, the Sovereign, the nations, those in need, and the departed.</p>
+        ${(() => {
+          if (currentSession === "morning") {
+            const morningPrayers = [
+              {
+                heading: "FOR THE CHURCH",
+                text: "Almighty and everlasting God, from whom all good things do come: send down upon our Bishops, Priests, and Deacons, and all congregations committed to their charge, the healthful Spirit of thy grace; and that they may truly please thee, pour upon them the continual dew of thy blessing. Grant this, Lord, for the honour of our Advocate and Mediator, Jesus Christ. Amen."
+              },
+              {
+                heading: "FOR ALL WHO RULE / GOVERN US",
+                text: "Almighty God, grant, we beseech thee, to all rulers / who govern, health, peace and wisdom to use aright the authority thou hast bestowed upon them, that doing thy will they may find favour with thee; through thy Son Jesus Christ our Lord. Amen."
+              },
+              {
+                heading: "FOR HARMONY IN SOCIETY",
+                text: "Almighty God, who has taught us that we are members one of another: remove, we beseech thee, from among us all distrust and bitterness; and grant that, seeking what is just and equal, and caring for the needs of others, we may live and work together in unity and love; through Jesus Christ our Lord. Amen."
+              },
+              {
+                heading: "FOR THOSE WHO SUFFER",
+                text: "Almighty and everlasting God, the comfort of the sad, the strength of those who suffer: let the prayers of thy children who cry out of any tribulation come unto thee; and to every soul that is distressed grant mercy, grant relief, grant refreshment; through Jesus Christ our Lord. Amen."
+              }
+            ];
+
+            return morningPrayers
+              .map(
+                (p) => `
+                  <div class="subhead">${p.heading}</div>
+                  <p class="liturgy">${p.text}</p>`
+              )
+              .join("\n");
+          }
+
+          return `
+            <div class="subhead">A Prayer for all Sorts and Conditions of Men</div>
+            <p class="liturgy">O God, the creator and preserver of all mankind, we humbly beseech thee for all sorts and conditions of men; that thou wouldest be pleased to make thy ways known unto them, thy saving health unto all nations. More especially we pray for thy holy Church universal; that it may be so guided and governed by thy good Spirit, that all who profess and call themselves Christians may be led into the way of truth, and hold the faith in unity of spirit, in the bond of peace, and in righteousness of life. Finally, we commend to thy fatherly goodness all those who are in any ways afflicted or distressed, in mind, body, or estate; [especially those for whom our prayers are desired]; that it may please thee to comfort and relieve them according to their several necessities, giving them patience under their sufferings, and a happy issue out of all their afflictions. And this we beg for Jesus Christ's sake. Amen.</p>
+            <div class="subhead">A General Thanksgiving</div>
+            <p class="liturgy">Almighty God, Father of all mercies, we thine unworthy servants do give thee most humble and hearty thanks for all thy goodness and loving-kind-ness to us, and to all men; [particularly to those who desire now to offer up their praises and thanksgivings for thy late mercies vouchsafed unto them.] We bless thee for our creation, preservation, and all the blessings of this life; but above all, for thine inestimable love in the redemption of the world by our Lord Jesus Christ; for the means of grace, and for the hope of glory. And, we beseech thee, give us that due sense of all thy mercies, that our hearts may be unfeignedly thankful, and that we shew forth thy praise, not only with our lips, but in our lives, by giving up ourselves to thy service, and by walking before thee in holiness and righteousness all our days; through Jesus Christ our Lord, to whom with thee and the Holy Ghost be all honour and glory, world without end. Amen.</p>`;
+        })()}
+
+        <div class="subhead">A Prayer of St Chrysostom</div>
+        <p class="liturgy">Almighty God, who hast given us grace at this time with one accord to make our common supplications unto thee; and dost promise, that when two or three are gathered together in thy Name thou wilt grant their requests: Fulfil now, O Lord, the desires and petitions of thy servants, as may be most expedient for them; granting us in this world knowledge of thy truth, and in the world to come life everlasting. Amen.</p>
+        <div class="subhead">The Grace (2 Corinthians 13:14)</div>
+        <p class="liturgy">The ✠ grace of our Lord Jesus Christ, and the love of God, and the fellowship of the Holy Ghost, be with us all evermore. Amen.</p>
+        <p class="liturgy">And may ☩ the souls of all the faithful departed rest in peace. Amen.</p>
+
+        ${(() => {
+          if (currentSession !== "evening") return "";
+
+          const parts = String(dateVal || "").split("-").map(Number);
+          if (parts.length !== 3 || parts.some(isNaN)) return "";
+          const [y, m, d] = parts;
+          const currentUtc = Date.UTC(y, m - 1, d);
+          const oneDayMs = 86400000;
+
+          const easterUtc = computeEasterSunday(y).getTime();
+          const daysFromEaster = Math.round((currentUtc - easterUtc) / oneDayMs);
+          const adventThisYearUtc = getAdventSunday(y).getTime();
+          const christmasThisYearUtc = Date.UTC(y, 11, 25);
+          const feb2Utc = Date.UTC(y, 1, 2);
+
+          let antiphon;
+
+          if (currentUtc >= adventThisYearUtc && currentUtc < christmasThisYearUtc) {
+            antiphon = {
+              title: "ALMA REDEMPTORIS MATER",
+              season: "From the First Sunday of Advent until Christmas Eve",
+              lines: [
+                "Mother of Christ! hear thou thy people’s cry,",
+                "Star of the deep, and portal of the sky!",
+                "Mother of him who thee from nothing made,",
+                "Sinking we strive, and call to thee for aid:",
+                "Oh, by that joy which Gabriel brought to thee,",
+                "Thou Virgin first and last, let us thy mercy see."
+              ],
+              versicle: "The Angel of the LORD brought tidings unto Mary.",
+              response: "And she conceived by the Holy Ghost.",
+              prayerIntro: "Let us pray.",
+              prayer: "Pour forth we beseech Thee, O LORD, Thy grace into our hearts, that we to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel, may, by His Passion and Cross, be brought to the glory of His Resurrection. Through the same Christ, our Lord."
+            };
+          } else if (currentUtc >= christmasThisYearUtc || currentUtc <= feb2Utc) {
+            antiphon = {
+              title: "ALMA REDEMPTORIS MATER",
+              season: "From First Vespers of Christmas until Feb 2nd",
+              lines: [
+                "Mother of Christ! hear thou thy people’s cry,",
+                "Star of the deep, and portal of the sky!",
+                "Mother of him who thee from nothing made,",
+                "Sinking we strive, and call to thee for aid:",
+                "Oh, by that joy which Gabriel brought to thee,",
+                "Thou Virgin first and last, let us thy mercy see."
+              ],
+              versicle: "After childbirth, O Virgin, thou didst remain inviolate.",
+              response: "Intercede for us, O Mother of God.",
+              prayerIntro: "Let us pray.",
+              prayer: "O God, Who by the fruitful virginity of blessed Mary, hast given to mankind the rewards of eternal salvation: grant, we beseech Thee, that we may experience her intercession for us, through whom we deserved to receive the Author of life, our Lord Jesus Christ, thy Son."
+            };
+          } else if (daysFromEaster < 0) {
+            antiphon = {
+              title: "AVE REGINA CAELORUM",
+              season: "From Feb 3rd to Holy Saturday",
+              lines: [
+                "Hail, O Queen of heaven enthroned!",
+                "Hail, by Angels Mistress owned!",
+                "Root of Jesse, Gate of morn,",
+                "Whence the world's true Light was born:",
+                "Glorious Virgin, joy to thee,",
+                "Loveliest whom in heaven they see:",
+                "Fairest thou where all are fair,",
+                "Plead with Christ our sins to spare."
+              ],
+              versicle: "Vouchsafe that I may praise thee, O sacred Virgin.",
+              response: "Give me strength against thine enemies.",
+              prayerIntro: "Let us pray.",
+              prayer: "We beseech thee, O Lord, mercifully to assist our infirmity: that like as we do now commemorate Blessed Mary Ever-Virgin, Mother of God; so by the help of her intercession we may die to our former sins and rise again to newness of life. Through Christ our Lord."
+            };
+          } else if (daysFromEaster >= 0 && daysFromEaster <= 49) {
+            antiphon = {
+              title: "REGINA CAELI",
+              season: "During Eastertide",
+              vrLines: [
+                ["℣.", "Joy to thee, O Queen of Heaven. Alleluia!"],
+                ["℟.", "He whom Thou wast meet to bear, Alleluia!"],
+                ["℣.", "As He promised hath arisen, Alleluia!"],
+                ["℟.", "Pour for us to God thy prayer. Alleluia!"]
+              ],
+              versicle: "Rejoice and be glad, O Virgin Mary, alleluia.",
+              response: "For the Lord is risen indeed, alleluia.",
+              prayerIntro: "Let us pray.",
+              prayer: "O God, who through the resurrection of Thy Son, our Lord Jesus Christ, didst vouchsafe to give joy to the whole world: grant, we beseech thee, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life. Through the same Christ our Lord."
+            };
+          } else {
+            antiphon = {
+              title: "SALVE REGINA",
+              season: "From after Pentecost until the Eve of the First Sunday of Advent",
+              lines: [
+                "Hail, holy Queen, Mother of Mercy,",
+                "Hail our life, our sweetness and our hope.",
+                "To thee do we cry, Poor banished children of Eve;",
+                "To thee do we send up our sighs,",
+                "Mourning and weeping in this our vale of tears.",
+                "Turn then, most gracious advocate,",
+                "Thine eyes of mercy toward us;",
+                "And after this our exile,",
+                "Show unto us the blessed fruit of thy womb, Jesus.",
+                "O clement, O loving, O sweet Virgin Mary."
+              ],
+              versicle: "Pray for us, O holy Mother of God,",
+              response: "that we may be made worthy of the promises of Christ.",
+              prayerIntro: "Let us pray.",
+              prayer: "Almighty, everlasting God, who by the co-operation of the Holy Spirit didst prepare the body and soul of the glorious Virgin-Mother Mary to become a dwelling-place meet for thy Son: grant that as we rejoice in her commemoration; so by her fervent intercession we may be delivered from present evils and from everlasting death. Through the same Christ our Lord."
+            };
+          }
+
+          const bodyHtml = antiphon.vrLines
+            ? antiphon.vrLines.map(([label, text]) => renderVersicle(label, text)).join("\n ")
+            : `<p class="liturgy">${antiphon.lines.join("<br>\n ")}</p>`;
+
+          return `
+            <h3 class="section-title">13. MARIAN ANTIPHON — ${antiphon.title}</h3>
+            <p class="rubric">${antiphon.season}</p>
+            ${bodyHtml}
+            ${renderVersicle("℣.", antiphon.versicle)}
+            ${renderVersicle("℟.", antiphon.response)}
+            <p class="rubric">${antiphon.prayerIntro}</p>
+            <p class="liturgy">${antiphon.prayer} <strong>℟. Amen.</strong></p>
+          `;
+        })()}
+      `;
+    }
+
+    document.getElementById("datePicker").addEventListener("change", renderOffice);
+
+    (function init() {
+      const selectEl = document.getElementById("collectSelect");
+      TEMPORAL_COLLECTS.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.title} (${c.colour})`;
+        selectEl.appendChild(opt);
+      });
+      const now = new Date();
+      document.getElementById("datePicker").value = getLocalDateInputValue(now);
+      currentSession = defaultSessionForDate(now);
+      document.getElementById("btnMorning").classList.toggle("active", currentSession === "morning");
+      document.getElementById("btnEvening").classList.toggle("active", currentSession === "evening");
+      updateClockBanner(now);
+      renderOffice();
+    })();
+  </script>
+</body>
+</html>
